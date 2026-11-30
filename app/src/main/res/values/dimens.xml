@@ -6,4 +6,18 @@
     <dimen name="reflow_text_block_horizontal_gap">8dp</dimen>
     <dimen name="reflow_text_title_size">22sp</dimen>
     <dimen name="reflow_text_description_size">13sp</dimen>
+
+    <!-- Espaciado del sistema de diseño -->
+    <dimen name="space_4">4dp</dimen>
+    <dimen name="space_8">8dp</dimen>
+    <dimen name="space_12">12dp</dimen>
+    <dimen name="space_16">16dp</dimen>
+    <dimen name="space_24">24dp</dimen>
+    <dimen name="space_32">32dp</dimen>
+
+    <!-- Componentes -->
+    <dimen name="radius_card">16dp</dimen>
+    <dimen name="radius_field">12dp</dimen>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="list_bottom_padding">88dp</dimen>
 </resources>

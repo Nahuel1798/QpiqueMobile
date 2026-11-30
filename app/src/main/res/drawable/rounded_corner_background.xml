@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- res/drawable/rounded_corner_background.xml -->
+<!-- Píldora translúcida para las acciones sobre las imágenes de las tarjetas -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="#80000000"/> <!-- Negro con 50% de opacidad --><corners android:radius="24dp"/>
+    <solid android:color="#B3141E2E" />
+    <corners android:radius="20dp" />
 </shape>

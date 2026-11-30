@@ -1,41 +1,191 @@
 <resources>
-    <string name="app_name">QpiqueApp</string>
-    <string name="navigation_drawer_open">Open navigation drawer</string>
-    <string name="navigation_drawer_close">Close navigation drawer</string>
-    <string name="nav_header_title">Android Studio</string>
-    <string name="nav_header_subtitle">android.studio@android.com</string>
-    <string name="nav_header_desc">Navigation header</string>
-    <string name="action_settings">Settings</string>
+    <string name="app_name">Qpique</string>
+    <string name="navigation_drawer_open">Abrir menú de navegación</string>
+    <string name="navigation_drawer_close">Cerrar menú de navegación</string>
+    <string name="nav_header_title">Qpique</string>
+    <string name="nav_header_subtitle">Punto de venta móvil</string>
+    <string name="nav_header_desc">Encabezado de navegación</string>
+    <string name="action_settings">Configuración</string>
 
     <string name="menu_transform">Productos</string>
     <string name="menu_reflow">Ventas</string>
     <string name="menu_slideshow">Clientes</string>
     <string name="menu_perfil">Perfil</string>
     <string name="menu_usuarios">Usuarios</string>
-    <string name="menu_settings">Categorias</string>
-    <string name="menu_logout">Cerrar Sesión</string>
+    <string name="menu_settings">Categorías</string>
+    <string name="menu_logout">Cerrar sesión</string>
 
-    <string name="lorem_ipsum_title">Lorem Ipsum"</string>
+    <string name="lorem_ipsum_title">Lorem Ipsum</string>
     <string name="lorem_ipsum">Lorem Ipsum is simply placeholder text of the printing and
         typesetting industry. Lorem Ipsum has been the industry\'s standard placeholder text ever
         since the 1500s, when an unknown printer took a galley of type and scrambled it to make a
-        type specimen book"
+        type specimen book
     </string>
-    <string name="fab_content_description">Represents a view to invoke an action</string>
-    <string name="image_view_item_transform_content_description">Represents an image view in the
-        item
-    </string>
-    <string name="logo_del_local_de_pesca">Logo del local de pesca</string>
+    <string name="fab_content_description">Realizar una acción</string>
+    <string name="image_view_item_transform_content_description">Imagen del elemento</string>
+    <string name="logo_del_local_de_pesca">Logo de Qpique</string>
     <string name="correo_electronico">Correo electrónico</string>
     <string name="contrase_a">Contraseña</string>
     <string name="iniciar_sesi_n">Iniciar sesión</string>
     <string name="registrarse">Registrarse</string>
     <string name="descripcion_avatar_perfil">Avatar del perfil de usuario</string>
-    <string name="editar_perfil">Editar Perfil</string>
-    <string name="cerrar_sesion">Cerrar Sesión</string>
+    <string name="editar_perfil">Editar perfil</string>
+    <string name="cerrar_sesion">Cerrar sesión</string>
     <string name="nombre_usuario">Nombre de usuario</string>
-    <string name="formato_precio">Precio: $%.2f</string>
-    <string name="formato_stock">Stock: %d"</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="formato_precio" formatted="false">Precio: $%.2f</string>
+    <string name="formato_stock" formatted="false">Stock: %d</string>
+    <string name="hello_blank_fragment">Pantalla en construcción</string>
+
+    <!-- Acceso -->
+    <string name="login_titulo">Bienvenido de nuevo</string>
+    <string name="login_subtitulo">Ingresá para continuar con la venta</string>
+    <string name="registro_titulo">Crear cuenta</string>
+    <string name="registro_subtitulo">Completá tus datos para comenzar</string>
+    <string name="nombre">Nombre</string>
+    <string name="apellido">Apellido</string>
+    <string name="email">Email</string>
+    <string name="crear_cuenta">Crear cuenta</string>
+    <string name="ya_tenes_cuenta">¿Ya tenés cuenta? Iniciar sesión</string>
+    <string name="servidor">Servidor (toca para cambiar)</string>
+
+    <!-- Productos y listados -->
+    <string name="buscar_producto">Buscar producto…</string>
+    <string name="buscar_venta">Buscar venta o cliente…</string>
+    <string name="buscar_cliente">Buscar cliente…</string>
+    <string name="categoria">Categoría</string>
+    <string name="nuevo">Nuevo</string>
+    <string name="agregar">Añadir</string>
+    <string name="quitar">Quitar</string>
+    <string name="agregar_al_carrito">Agregar al carrito</string>
+    <string name="editar">Editar</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="ver_carrito">Ver carrito de compras</string>
+    <string name="portada_producto">Imagen del producto</string>
+
+    <!-- Ventas -->
+    <string name="form_nueva_venta">Nueva venta</string>
+    <string name="form_nueva_venta_sub">Elegí el cliente y confirmá los productos del carrito.</string>
+    <string name="form_editar_venta">Editar venta</string>
+    <string name="form_editar_venta_sub">Ajustá las cantidades y guardá los cambios.</string>
+    <string name="filtrar_fecha">Filtrar por fecha</string>
+    <string name="limpiar_filtro_fecha">Quitar filtro de fecha</string>
+    <string name="ver_detalle">Ver detalle</string>
+    <string name="borrar_venta">Borrar venta</string>
+    <string name="vendido_por">Vendido por</string>
+    <string name="cliente">Cliente</string>
+    <string name="detalle_de_la_venta">Detalle de la venta</string>
+
+    <!-- Clientes -->
+    <string name="telefono">Teléfono</string>
+    <string name="seleccionar">Seleccionar</string>
+    <string name="nuevo_cliente">Nuevo cliente</string>
+
+    <!-- Carrito -->
+    <string name="seleccionar_cliente">Seleccionar cliente</string>
+    <string name="cambiar_cliente">Cambiar cliente</string>
+    <string name="cliente_seleccionado">Cliente seleccionado</string>
+    <string name="cliente_deseleccionado">Cliente deseleccionado</string>
+    <string name="quitar_cliente">Quitar cliente</string>
+    <string name="carrito_vacio">Tu carrito está vacío</string>
+    <string name="carrito_vacio_sub">Agregá productos desde el listado para empezar una venta.</string>
+    <string name="total">Total</string>
+    <string name="formato_importe">$ %1$.2f</string>
+    <string name="formato_cantidad">%1$d</string>
+    <string name="formato_cantidad_inicial">0</string>
+    <string name="formato_nombre_completo">%1$s %2$s</string>
+    <string name="confirmar_compra">Confirmar compra</string>
+    <string name="subtotal">Subtotal</string>
+    <string name="restar">Restar</string>
+    <string name="sumar">Sumar</string>
+
+    <!-- Perfil -->
+    <string name="mi_cuenta">Mi cuenta</string>
+    <string name="roles">Roles</string>
+
+    <!-- Formularios -->
+    <string name="form_nuevo_cliente">Nuevo cliente</string>
+    <string name="form_nuevo_cliente_sub">Completá los datos de contacto del cliente.</string>
+    <string name="form_editar_cliente">Editar cliente</string>
+    <string name="form_editar_cliente_sub">Actualizá la información del cliente.</string>
+    <string name="form_nuevo_producto">Nuevo producto</string>
+    <string name="form_nuevo_producto_sub">Cargá el producto y asignale una categoría.</string>
+    <string name="form_editar_producto">Editar producto</string>
+    <string name="form_editar_producto_sub">Modificá los datos del producto.</string>
+    <string name="form_nueva_categoria">Nueva categoría</string>
+    <string name="form_nueva_categoria_sub">Nombre y portada de la categoría.</string>
+    <string name="form_editar_categoria">Editar categoría</string>
+    <string name="form_editar_categoria_sub">Actualizá el nombre o la imagen.</string>
+    <string name="form_editar_usuario">Editar usuario</string>
+    <string name="form_editar_usuario_sub">Gestioná los datos y el rol del usuario.</string>
+    <string name="form_editar_perfil">Editar perfil</string>
+    <string name="form_editar_perfil_sub">Actualizá tus datos personales.</string>
+    <string name="form_datos_principales">Datos principales</string>
+    <string name="form_imagen">Imagen</string>
+    <string name="seleccionar_imagen">Seleccionar imagen</string>
+    <string name="cambiar_imagen">Cambiar imagen</string>
+    <string name="guardar_cambios">Guardar cambios</string>
+    <string name="guardar_cliente">Guardar cliente</string>
+    <string name="guardar_producto">Guardar producto</string>
+    <string name="guardar_categoria">Guardar categoría</string>
+    <string name="nombre_producto">Nombre del producto</string>
+    <string name="descripcion_opcional">Descripción (opcional)</string>
+    <string name="precio">Precio</string>
+    <string name="stock_disponible">Stock disponible</string>
+    <string name="nombre_categoria">Nombre de la categoría</string>
+    <string name="rol_usuario">Rol del usuario</string>
+    <string name="no_hay_categorias">No hay categorías disponibles</string>
+
+    <!-- Validación de formularios -->
+    <string name="error_campo_requerido" formatted="false">%1$s es obligatorio</string>
+    <string name="error_email_invalido">Ingresá un email válido</string>
+    <string name="error_numero_invalido">Ingresá un número válido</string>
+    <string name="error_valor_negativo">El valor no puede ser negativo</string>
+    <string name="error_telefono_invalido">Ingresá un teléfono válido</string>
+    <string name="error_seleccionar_cliente">Seleccioná un cliente para continuar</string>
+    <string name="error_carrito_vacio">Agregá productos antes de confirmar la venta</string>
+
+    <!-- Confirmaciones -->
+    <string name="eliminar_registro">Eliminar registro</string>
+    <string name="eliminar_advertencia">Esta acción no se puede deshacer.</string>
+    <string name="confirmar_eliminacion">Confirmar eliminación</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="confirmar_nueva_categoria">Nueva categoría</string>
+    <string name="confirmar_seleccion">Confirmar selección</string>
+    <string name="buscar_usuario">Buscar usuario…</string>
+
+    <!-- Mensajes y estados -->
+    <string name="error_conexion">No se pudo conectar con el servidor. Revisá la conexión.</string>
+    <string name="error_respuesta">No se pudo cargar la información. Intentá de nuevo.</string>
+    <string name="sin_permisos">No tenés permisos para acceder</string>
+    <string name="sin_resultados">No hay resultados para mostrar</string>
+    <string name="sin_rol_titulo">Rol pendiente</string>
+    <string name="sin_rol_mensaje">Tu cuenta fue creada, pero un administrador todavía no te asignó un rol. Esperá a que se complete la configuración.</string>
+    <string name="sin_rol_icono">Esperando asignación de rol</string>
+    <string name="producto_agregado">Producto agregado al carrito</string>
+    <string name="producto_quitado">Producto quitado del carrito</string>
+    <string name="venta_creada">Venta registrada correctamente</string>
+    <string name="error_venta_incompleta">Seleccioná un cliente y agregá al menos un producto</string>
+    <string name="error_autenticacion">Tu sesión venció. Iniciá sesión nuevamente.</string>
+    <string name="error_crear_venta" formatted="false">No se pudo registrar la venta (código %1$d). Intentá de nuevo.</string>
+    <string name="error_campos_obligatorios">Completá todos los campos</string>
+    <string name="error_sin_stock">No hay más stock disponible</string>
+    <string name="sin_stock">Sin stock</string>
+    <string name="stock_bajo" formatted="false">Stock bajo: %1$d</string>
+    <string name="stock_formato" formatted="false">Stock: %1$d</string>
+    <string name="error_login">Usuario o contraseña incorrectos</string>
+    <string name="error_token">El servidor no devolvió una sesión válida</string>
+    <string name="error_conexion_servidor" formatted="false">No se pudo conectar con %1$s</string>
+    <string name="bienvenido">Bienvenido</string>
+    <string name="registro_exitoso">Cuenta creada correctamente</string>
+    <string name="error_registro">No se pudo crear la cuenta. Revisá los datos e intentá de nuevo.</string>
+    <string name="servidor_titulo">Servidor del backend</string>
+    <string name="servidor_actual" formatted="false">Servidor: %1$s  (toca para cambiar)</string>
+    <string name="servidor_ayuda" formatted="false">Celular en la misma Wi-Fi: %1$s\nEmulador: %2$s\n\nEl backend debe escuchar en 0.0.0.0:5210.</string>
+    <string name="servidor_guardar">Guardar</string>
+    <string name="servidor_url_requerida">Ingresá una URL válida</string>
+    <string name="servidor_actualizado">Servidor actualizado</string>
+    <string name="servidor_emulador">Emulador (10.0.2.2)</string>
+    <string name="servidor_pc">PC Wi-Fi</string>
+    <string name="servidor_config_emulador">Servidor configurado para el emulador</string>
+    <string name="servidor_config_pc">Servidor configurado para la PC</string>
 </resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Variantes nocturnas de la misma identidad azul -->
+    <color name="blue_electric">#8AB4FF</color>
+    <color name="blue_electric_dark">#0B1220</color>
+    <color name="cyan_bright">#38BDF8</color>
+    <color name="cyan_dark">#22D3EE</color>
+    <color name="green">#81C784</color>
+    <color name="orange">#FBBF24</color>
+    <color name="red">#F87171</color>
+
+    <color name="primary">#8AB4FF</color>
+    <color name="primary_dark">#0B1220</color>
+    <color name="primary_light">#1E3A8A</color>
+    <color name="on_primary">#0B1220</color>
+    <color name="on_primary_container">#DBEAFE</color>
+    <color name="secondary">#38BDF8</color>
+    <color name="secondary_light">#0E4B63</color>
+    <color name="on_secondary">#082F49</color>
+
+    <color name="background">#0F172A</color>
+    <color name="surface">#162033</color>
+    <color name="surface_alt">#1E2A3D</color>
+    <color name="on_surface">#E8EEF7</color>
+    <color name="on_surface_variant">#A9B6CA</color>
+    <color name="outline">#334155</color>
+    <color name="divider">#283449</color>
+
+    <color name="success">#81C784</color>
+    <color name="warning">#FBBF24</color>
+    <color name="error">#F87171</color>
+    <color name="on_error">#0B1220</color>
+
+    <color name="nav_selected">#8AB4FF</color>
+    <color name="nav_unselected">#94A3B8</color>
+</resources>

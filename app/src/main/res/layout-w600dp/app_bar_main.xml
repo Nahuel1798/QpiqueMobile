@@ -5,18 +5,20 @@
     android:id="@+id/coordinator_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/background"
     tools:context=".MainActivity">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:theme="@style/Theme.QpiqueApp.AppBarOverlay">
+        android:theme="@style/Theme.QpiqueApp.AppBarOverlay"
+        app:liftOnScroll="true">
 
-        <androidx.appcompat.widget.Toolbar
+        <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
+            style="@style/Widget.Qpique.Toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorPrimary"
             app:popupTheme="@style/Theme.QpiqueApp.PopupOverlay" />
 
     </com.google.android.material.appbar.AppBarLayout>
@@ -25,13 +27,15 @@
         android:id="@+id/content_main"
         layout="@layout/content_main" />
 
+    <!-- El carrito tiene su propio FAB dentro de la pantalla de productos -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_marginEnd="@dimen/fab_margin"
-        android:layout_marginBottom="16dp"
-        android:contentDescription="@string/fab_content_description"
-        app:srcCompat="@android:drawable/ic_dialog_email" />
+        android:layout_marginBottom="@dimen/fab_margin"
+        android:contentDescription="@string/ver_carrito"
+        android:visibility="gone"
+        app:srcCompat="@drawable/ic_shopping_cart" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

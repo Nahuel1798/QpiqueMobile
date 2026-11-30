@@ -3,8 +3,8 @@
 
     <item
         android:id="@+id/menu_usuario"
-        android:title="Usuario"
+        android:title="@string/menu_perfil"
         android:icon="@drawable/ic_perfil"
-    app:showAsAction="ifRoom" /> <!-- 'ifRoom' es flexible: muestra el ícono si hay espacio, si no, lo mueve al menú de tres puntos -->
+        app:showAsAction="never" />
 
 </menu>
