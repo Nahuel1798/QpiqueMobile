@@ -4,11 +4,12 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.NavHostFragment
-import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.qpiqueapp.R
 import com.example.qpiqueapp.databinding.FragmentUsuariosBinding
@@ -40,8 +41,7 @@ class UsuariosFragment : Fragment() {
     }
 
     private fun configurarRecycler() {
-        val glm = GridLayoutManager(requireContext(), 2)
-        binding.listaUsuarios.layoutManager = glm
+        binding.listaUsuarios.layoutManager = LinearLayoutManager(requireContext())
 
         adapter = UsuariosAdapter(
             ArrayList(),
@@ -105,13 +105,27 @@ class UsuariosFragment : Fragment() {
     }
 
     private fun observarViewModel() {
-        vm.usuarios.observe(viewLifecycleOwner, adapter::setUsuarios)
+        vm.usuarios.observe(viewLifecycleOwner) { lista ->
+            adapter.setUsuarios(lista)
+            actualizarEstadoVacio()
+        }
+
+        vm.cargando.observe(viewLifecycleOwner) { cargando ->
+            binding.progressBar.visibility = if (cargando) View.VISIBLE else View.GONE
+            actualizarEstadoVacio()
+        }
 
         vm.mensaje.observe(viewLifecycleOwner) { msg ->
-            if (msg != null) {
+            if (!msg.isNullOrEmpty()) {
+                Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
                 vm.mensajeConsumido()
             }
         }
+    }
+
+    private fun actualizarEstadoVacio() {
+        val sinDatos = vm.usuarios.value.isNullOrEmpty() && vm.cargando.value != true
+        binding.emptyState.visibility = if (sinDatos) View.VISIBLE else View.GONE
     }
 
     override fun onDestroyView() {

@@ -11,18 +11,12 @@
     <string name="menu_reflow">Ventas</string>
     <string name="menu_slideshow">Clientes</string>
     <string name="menu_perfil">Perfil</string>
+    <string name="menu_inicio">Inicio</string>
+    <string name="menu_gestion">Gestión</string>
     <string name="menu_usuarios">Usuarios</string>
     <string name="menu_settings">Categorías</string>
     <string name="menu_logout">Cerrar sesión</string>
 
-    <string name="lorem_ipsum_title">Lorem Ipsum</string>
-    <string name="lorem_ipsum">Lorem Ipsum is simply placeholder text of the printing and
-        typesetting industry. Lorem Ipsum has been the industry\'s standard placeholder text ever
-        since the 1500s, when an unknown printer took a galley of type and scrambled it to make a
-        type specimen book
-    </string>
-    <string name="fab_content_description">Realizar una acción</string>
-    <string name="image_view_item_transform_content_description">Imagen del elemento</string>
     <string name="logo_del_local_de_pesca">Logo de Qpique</string>
     <string name="correo_electronico">Correo electrónico</string>
     <string name="contrase_a">Contraseña</string>
@@ -34,11 +28,81 @@
     <string name="nombre_usuario">Nombre de usuario</string>
     <string name="formato_precio" formatted="false">Precio: $%.2f</string>
     <string name="formato_stock" formatted="false">Stock: %d</string>
-    <string name="hello_blank_fragment">Pantalla en construcción</string>
 
     <!-- Acceso -->
     <string name="login_titulo">Bienvenido de nuevo</string>
-    <string name="login_subtitulo">Ingresá para continuar con la venta</string>
+    <string name="login_subtitulo">Ingresá con tu correo de mostrador o administración.</string>
+    <string name="login_marca_subtitulo">Control de stock y ventas para tu casa de pesca</string>
+    <string name="login_ingresar_local">Ingresar al local</string>
+    <string name="login_olvide_contrasena">¿Olvidaste tu contraseña?</string>
+    <string name="login_recuperar_titulo">Recuperar contraseña</string>
+    <string name="login_recuperar_mensaje">Pedile al administrador del local que restablezca tu contraseña desde la sección Usuarios.</string>
+    <string name="login_entendido">Entendido</string>
+    <string name="login_verificando">Verificando credenciales…</string>
+    <string name="login_pie">Qpique · Turno mañana y tarde</string>
+
+    <!-- Inicio y header global -->
+    <string name="header_notificaciones">Notificaciones de stock</string>
+    <string name="header_turno_por_defecto">Mostrador · Turno mañana</string>
+    <string name="header_area_mostrador">Mostrador</string>
+    <string name="header_area_admin">Administración</string>
+    <string name="header_turno_manana">Turno mañana</string>
+    <string name="header_turno_tarde">Turno tarde</string>
+
+    <string name="inicio_titulo">Resumen del día</string>
+    <string name="inicio_ventas_hoy">Ventas hoy</string>
+    <string name="inicio_articulos">Artículos</string>
+    <string name="inicio_sin_operaciones">Sin operaciones</string>
+    <string name="inicio_ticket_promedio">Ticket prom. %1$s</string>
+    <string name="inicio_unidades">%1$d u.</string>
+    <string name="inicio_nueva_venta">Escanear Codigo de Barra</string>
+    <string name="inicio_ingresar_stock">Ingresar stock</string>
+    <string name="inicio_stock_titulo">Stock para reponer</string>
+    <string name="inicio_ver_todos">Ver todos</string>
+    <string name="inicio_sin_stock">Todo el stock está en orden.</string>
+    <string name="inicio_sin_stock_sub">No hay productos por debajo del mínimo.</string>
+    <string name="inicio_ultimas_ventas">Últimas ventas</string>
+    <string name="inicio_hoy">Hoy</string>
+    <string name="inicio_venta_titulo">Venta #%1$d · %2$s</string>
+    <string name="inicio_producto_id">Producto #%1$d</string>
+    <string name="inicio_quedan">Quedan %1$d</string>
+    <string name="inicio_sin_stock_badge">Sin stock</string>
+    <string name="inicio_reponer">Reponer</string>
+    <string name="inicio_sin_ventas">Todavía no hay ventas registradas hoy.</string>
+    <string name="inicio_error">No se pudo cargar el resumen del día.</string>
+    <string name="inicio_reintentar">Reintentar</string>
+    <string name="inicio_cargando">Cargando resumen…</string>
+    <string name="inicio_cliente_mostrador">Mostrador</string>
+    <string name="inicio_sin_alertas">No hay alertas de stock</string>
+    <string name="inicio_venta_detalle">%1$s · %2$s</string>
+    <string name="inicio_moneda">$ %1$s</string>
+
+    <!-- Reposición de inventario -->
+    <string name="menu_inventario">Inventario</string>
+    <string name="reponer_buscar">Buscar producto…</string>
+    <string name="filtro_todos">Todos</string>
+    <string name="filtro_sin_stock">Sin stock</string>
+    <string name="filtro_stock_bajo">Stock bajo</string>
+    <string name="reponer_resumen" formatted="false">%1$d por reponer · %2$d sin stock</string>
+    <string name="reponer_resumen_ok">Todo el stock está en orden</string>
+    <string name="reponer_vacio">Todo el stock está en orden</string>
+    <string name="reponer_vacio_sub" formatted="false">No hay productos por debajo del mínimo de %1$d unidades.</string>
+    <string name="reponer_error_titulo">No se pudo cargar el inventario</string>
+    <string name="reponer_espera">Esperá a que termine la actualización anterior.</string>
+    <string name="reponer_filtro_vacio">No hay productos en este filtro</string>
+    <string name="reponer_filtro_vacio_sub">Probá con otro filtro o revisá la búsqueda.</string>
+    <string name="reponer_stock_titulo">Reponer stock</string>
+    <string name="reponer_stock_actual" formatted="false">Stock actual: %1$d</string>
+    <string name="reponer_cantidad_hint">Cantidad a ingresar</string>
+    <string name="reponer_cantidad_ayuda">Ingresá cuántas unidades sumar al stock actual.</string>
+    <string name="reponer_nuevo_stock" formatted="false">Nuevo stock: %1$d</string>
+    <string name="reponer_error_cantidad">Ingresá una cantidad mayor a 0</string>
+    <string name="reponer_error_actualizar">No se pudo actualizar el stock. Intentá de nuevo.</string>
+    <string name="reponer_exito" formatted="false">Stock actualizado: ahora hay %1$d unidades</string>
+    <string name="reponer_detalle" formatted="false">%1$s · %2$s</string>
+    <string name="reponer_sin_categoria">Sin categoría</string>
+    <string name="reponiendo">Reponiendo…</string>
+
     <string name="registro_titulo">Crear cuenta</string>
     <string name="registro_subtitulo">Completá tus datos para comenzar</string>
     <string name="nombre">Nombre</string>
@@ -54,6 +118,7 @@
     <string name="buscar_cliente">Buscar cliente…</string>
     <string name="categoria">Categoría</string>
     <string name="nuevo">Nuevo</string>
+    <string name="nuevo_producto">Nuevo producto</string>
     <string name="agregar">Añadir</string>
     <string name="quitar">Quitar</string>
     <string name="agregar_al_carrito">Agregar al carrito</string>
@@ -61,12 +126,22 @@
     <string name="eliminar">Eliminar</string>
     <string name="ver_carrito">Ver carrito de compras</string>
     <string name="portada_producto">Imagen del producto</string>
+    <string name="total_productos" formatted="false">%1$d productos disponibles</string>
+    <string name="sin_productos_sub">No se encontraron productos que coincidan con la búsqueda o filtro</string>
 
     <!-- Ventas -->
     <string name="form_nueva_venta">Nueva venta</string>
-    <string name="form_nueva_venta_sub">Elegí el cliente y confirmá los productos del carrito.</string>
+    <string name="form_nueva_venta_sub">Elegí el cliente, el método de pago y confirmá los productos del carrito.</string>
     <string name="form_editar_venta">Editar venta</string>
-    <string name="form_editar_venta_sub">Ajustá las cantidades y guardá los cambios.</string>
+    <string name="form_editar_venta_sub">Ajustá las cantidades, el método de pago y guardá los cambios.</string>
+    <string name="metodo_pago">Método de pago</string>
+    <string name="metodo_pago_efectivo">Efectivo</string>
+    <string name="metodo_pago_mercadopago">MercadoPago</string>
+    <string name="metodo_pago_tarjeta">Tarjeta</string>
+    <string name="metodo_pago_venta">Pago: %1$s</string>
+    <string name="confirmar_venta">Confirmar Venta</string>
+    <string name="procesando_venta">Procesando venta…</string>
+    <string name="resumen_productos_venta">Productos incluidos</string>
     <string name="filtrar_fecha">Filtrar por fecha</string>
     <string name="limpiar_filtro_fecha">Quitar filtro de fecha</string>
     <string name="ver_detalle">Ver detalle</string>
@@ -74,22 +149,40 @@
     <string name="vendido_por">Vendido por</string>
     <string name="cliente">Cliente</string>
     <string name="detalle_de_la_venta">Detalle de la venta</string>
+    <string name="total_ventas" formatted="false">%1$d ventas registradas</string>
+    <string name="fecha_filtro_formato" formatted="false">Fecha: %1$s</string>
+    <string name="articulos_en_venta" formatted="false">%1$d productos en esta venta</string>
+    <string name="un_articulo_en_venta">1 producto en esta venta</string>
+    <string name="sin_articulos_en_venta">Sin productos cargados</string>
 
     <!-- Clientes -->
     <string name="telefono">Teléfono</string>
     <string name="seleccionar">Seleccionar</string>
     <string name="nuevo_cliente">Nuevo cliente</string>
+    <string name="total_clientes" formatted="false">%1$d clientes registrados</string>
+    <string name="cliente_num" formatted="false">Cliente #%1$d</string>
+    <string name="sin_telefono">Sin teléfono</string>
+    <string name="sin_email">Sin email</string>
+    <string name="sin_clientes_sub">No se encontraron clientes registrados</string>
+    <string name="modo_seleccion_indicacion">Modo selección: tocá un cliente para asignarlo a la venta</string>
 
     <!-- Carrito -->
     <string name="seleccionar_cliente">Seleccionar cliente</string>
     <string name="cambiar_cliente">Cambiar cliente</string>
     <string name="cliente_seleccionado">Cliente seleccionado</string>
+    <string name="sin_cliente_seleccionado">Sin cliente seleccionado</string>
+    <string name="sin_cliente_sub">Asigná un cliente para registrar la venta.</string>
     <string name="cliente_deseleccionado">Cliente deseleccionado</string>
     <string name="quitar_cliente">Quitar cliente</string>
     <string name="carrito_vacio">Tu carrito está vacío</string>
     <string name="carrito_vacio_sub">Agregá productos desde el listado para empezar una venta.</string>
+    <string name="explorar_productos">Explorar catálogo</string>
+    <string name="vaciar_carrito">Vaciar carrito</string>
+    <string name="vaciar_carrito_confirmacion">Carrito vaciado</string>
     <string name="total">Total</string>
     <string name="formato_importe">$ %1$.2f</string>
+    <string name="formato_precio_unitario">$ %1$.2f c/u</string>
+    <string name="formato_items_total">Total (%1$d items)</string>
     <string name="formato_cantidad">%1$d</string>
     <string name="formato_cantidad_inicial">0</string>
     <string name="formato_nombre_completo">%1$s %2$s</string>
@@ -101,6 +194,22 @@
     <!-- Perfil -->
     <string name="mi_cuenta">Mi cuenta</string>
     <string name="roles">Roles</string>
+    <string name="perfil_informacion_cuenta">Información de la cuenta</string>
+    <string name="perfil_nombre_completo">Nombre completo</string>
+    <string name="perfil_nombre_usuario">Nombre de usuario</string>
+    <string name="perfil_correo">Correo electrónico</string>
+    <string name="perfil_roles_asignados">Rol asignado</string>
+    <string name="perfil_id_usuario">ID de usuario</string>
+    <string name="perfil_servidor_titulo">Servidor y Conexión</string>
+    <string name="perfil_servidor_sub">Dirección del backend</string>
+    <string name="perfil_servidor_estado_conectado">Conectado</string>
+    <string name="perfil_estado_activo">Sesión activa</string>
+    <string name="perfil_cargando">Cargando perfil…</string>
+    <string name="perfil_error">No se pudo cargar la información del perfil.</string>
+    <string name="perfil_reintentar">Reintentar</string>
+    <string name="perfil_acciones">Acciones</string>
+    <string name="perfil_avatar_descripcion">Foto de perfil</string>
+    <string name="perfil_editar_foto">Editar foto de perfil</string>
 
     <!-- Formularios -->
     <string name="form_nuevo_cliente">Nuevo cliente</string>
@@ -111,6 +220,9 @@
     <string name="form_nuevo_producto_sub">Cargá el producto y asignale una categoría.</string>
     <string name="form_editar_producto">Editar producto</string>
     <string name="form_editar_producto_sub">Modificá los datos del producto.</string>
+    <string name="form_precio_stock">Precio y Stock</string>
+    <string name="seleccionar_categoria">Seleccionar categoría</string>
+    <string name="sin_imagen_seleccionada">Sin imagen seleccionada</string>
     <string name="form_nueva_categoria">Nueva categoría</string>
     <string name="form_nueva_categoria_sub">Nombre y portada de la categoría.</string>
     <string name="form_editar_categoria">Editar categoría</string>
@@ -128,6 +240,19 @@
     <string name="guardar_producto">Guardar producto</string>
     <string name="guardar_categoria">Guardar categoría</string>
     <string name="nombre_producto">Nombre del producto</string>
+    <string name="producto_creado_titulo">Producto creado correctamente</string>
+    <string name="codigo_barras_producto">Código de barras del producto</string>
+    <string name="codigo_code128">Código Code 128: %1$s</string>
+    <string name="guardar_imagen">Guardar imagen</string>
+    <string name="listo">Listo</string>
+    <string name="codigo_barras_guardado">Código de barras guardado en la galería.</string>
+    <string name="codigo_barras_error">No se pudo generar el código de barras.</string>
+    <string name="codigo_barras_permiso">Concede permiso de almacenamiento para guardar la imagen.</string>
+    <string name="escanear_codigo">Escanear código</string>
+    <string name="escanear_codigo_ayuda">Apuntá la cámara al código de barras del producto</string>
+    <string name="codigo_barras_no_reconocido">No se reconoció un código de producto válido.</string>
+    <string name="producto_no_encontrado_codigo">No se encontró un producto para ese código.</string>
+    <string name="permiso_camara_requerido">Se necesita permiso de cámara para escanear códigos.</string>
     <string name="descripcion_opcional">Descripción (opcional)</string>
     <string name="precio">Precio</string>
     <string name="stock_disponible">Stock disponible</string>
@@ -188,4 +313,55 @@
     <string name="servidor_pc">PC Wi-Fi</string>
     <string name="servidor_config_emulador">Servidor configurado para el emulador</string>
     <string name="servidor_config_pc">Servidor configurado para la PC</string>
+
+    <!-- Títulos de pantallas secundarias -->
+    <string name="label_crear_producto">Nuevo producto</string>
+    <string name="label_editar_producto">Editar producto</string>
+    <string name="label_eliminar_producto">Eliminar producto</string>
+    <string name="label_reponer_inventario">Reponer inventario</string>
+    <string name="label_carrito">Carrito</string>
+    <string name="label_crear_cliente">Nuevo cliente</string>
+    <string name="label_editar_cliente">Editar cliente</string>
+    <string name="label_eliminar_cliente">Eliminar cliente</string>
+    <string name="label_crear_categoria">Nueva categoría</string>
+    <string name="label_editar_categoria">Editar categoría</string>
+    <string name="label_eliminar_categoria">Eliminar categoría</string>
+    <string name="buscar_categoria">Buscar categoría…</string>
+    <string name="total_categorias" formatted="false">%1$d categorías registradas</string>
+    <string name="sin_categorias_sub">No se encontraron categorías registradas</string>
+    <string name="label_crear_venta">Nueva venta</string>
+    <string name="label_editar_venta">Editar venta</string>
+    <string name="label_eliminar_venta">Eliminar venta</string>
+    <string name="label_seleccionar_productos">Seleccionar productos</string>
+    <string name="label_editar_perfil">Editar perfil</string>
+    <string name="label_editar_usuario">Editar usuario</string>
+    <string name="label_eliminar_usuario">Eliminar usuario</string>
+
+    <!-- Cierre de sesión -->
+    <string name="logout_titulo">Cerrar sesión</string>
+    <string name="logout_mensaje">¿Querés cerrar la sesión actual?</string>
+    <string name="logout_confirmar">Cerrar sesión</string>
+
+    <!-- Accesibilidad -->
+    <string name="portada_categoria">Imagen de la categoría</string>
+    <string name="avatar_usuario">Avatar del usuario</string>
+    <string name="editar_categoria">Editar categoría</string>
+    <string name="eliminar_categoria">Eliminar categoría</string>
+    <string name="editar_usuario">Editar usuario</string>
+    <string name="eliminar_usuario">Eliminar usuario</string>
+
+    <plurals name="inicio_operaciones">
+        <item quantity="one">%d operación</item>
+        <item quantity="other">%d operaciones</item>
+    </plurals>
+
+    <plurals name="inicio_articulos_venta">
+        <item quantity="one">%d artículo</item>
+        <item quantity="other">%d artículos</item>
+    </plurals>
+
+    <plurals name="inicio_alertas_stock">
+        <item quantity="one">%d producto con stock bajo</item>
+        <item quantity="other">%d productos con stock bajo</item>
+    </plurals>
 </resources>

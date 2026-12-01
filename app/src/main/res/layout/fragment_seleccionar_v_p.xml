@@ -39,10 +39,10 @@
 
     <androidx.appcompat.widget.SearchView
         android:id="@+id/searchView_products"
+        style="@style/Widget.Qpique.SearchView"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_12"
-        android:background="@drawable/bg_search_bar"
         app:iconifiedByDefault="false"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

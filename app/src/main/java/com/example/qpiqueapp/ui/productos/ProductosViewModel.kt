@@ -19,31 +19,36 @@ class ProductosViewModel(application: Application) : AndroidViewModel(applicatio
     val cargando = MutableLiveData(false)
     val total = MutableLiveData(0)
     val error = MutableLiveData<String?>(null)
+    val categoriaSeleccionadaId = MutableLiveData<Int?>(null)
 
     private val acumulados = mutableListOf<Productos>()
 
     private var categoriaId: Int? = null
     private var nombre: String? = null
     private var page = 1
-    private val pageSize = 6
+    private val pageSize = 12
     private var ultimaPagina = false
+    private var llamadaActual: Call<ProductosResponse>? = null
 
     // Acciones
     fun cargarInicial() {
+        llamadaActual?.cancel()
         resetear()
         cargarProductos()
     }
 
     fun seleccionarCategoria(nuevaCategoriaId: Int?) {
+        if (categoriaId == nuevaCategoriaId && !acumulados.isEmpty()) return
         categoriaId = nuevaCategoriaId
-        resetear()
-        cargarProductos()
+        categoriaSeleccionadaId.value = nuevaCategoriaId
+        cargarInicial()
     }
 
     fun buscar(texto: String?) {
-        nombre = if (texto.isNullOrEmpty()) null else texto.trim()
-        resetear()
-        cargarProductos()
+        val nuevoTexto = if (texto.isNullOrBlank()) null else texto.trim()
+        if (nuevoTexto == nombre && !acumulados.isEmpty()) return
+        nombre = nuevoTexto
+        cargarInicial()
     }
 
     fun cargarMas() {
@@ -56,6 +61,7 @@ class ProductosViewModel(application: Application) : AndroidViewModel(applicatio
     private fun resetear() {
         page = 1
         ultimaPagina = false
+        cargando.value = false
         acumulados.clear()
         listaProductos.value = emptyList()
     }
@@ -92,40 +98,42 @@ class ProductosViewModel(application: Application) : AndroidViewModel(applicatio
     private fun cargarProductos() {
         cargando.value = true
 
-        ApiClient.getInmoServicio()
-            .getProductos(categoriaId, nombre, page, pageSize)
-            .enqueue(object : Callback<ProductosResponse> {
+        val call = ApiClient.getInmoServicio().getProductos(categoriaId, nombre, page, pageSize)
+        llamadaActual = call
 
-                override fun onResponse(
-                    call: Call<ProductosResponse>,
-                    response: Response<ProductosResponse>
-                ) {
-                    cargando.value = false
+        call.enqueue(object : Callback<ProductosResponse> {
 
-                    if (!response.isSuccessful || response.body() == null) {
-                        error.value = getApplication<Application>().getString(R.string.error_respuesta)
-                        return
-                    }
-                    error.value = null
+            override fun onResponse(
+                call: Call<ProductosResponse>,
+                response: Response<ProductosResponse>
+            ) {
+                if (call.isCanceled) return
+                cargando.value = false
 
-                    val body = response.body()!!
-                    val nuevos = body.productos
-                    total.value = body.total
+                if (!response.isSuccessful || response.body() == null) {
+                    error.value = getApplication<Application>().getString(R.string.error_respuesta)
+                    return
+                }
+                error.value = null
 
-                    if (nuevos.isEmpty()) {
-                        ultimaPagina = true
-                        return
-                    }
+                val body = response.body()!!
+                val nuevos = body.productos
+                total.value = body.total
 
-                    // Permite ver todos los productos por mas que pasemos de pagina
-                    acumulados.addAll(nuevos)
-                    listaProductos.value = ArrayList(acumulados)
+                if (nuevos.isEmpty()) {
+                    ultimaPagina = true
+                    return
                 }
 
-                override fun onFailure(call: Call<ProductosResponse>, t: Throwable) {
-                    cargando.value = false
-                    error.value = getApplication<Application>().getString(R.string.error_conexion)
-                }
-            })
+                acumulados.addAll(nuevos)
+                listaProductos.value = ArrayList(acumulados)
+            }
+
+            override fun onFailure(call: Call<ProductosResponse>, t: Throwable) {
+                if (call.isCanceled) return
+                cargando.value = false
+                error.value = getApplication<Application>().getString(R.string.error_conexion)
+            }
+        })
     }
 }

@@ -26,10 +26,19 @@
         <item name="colorPrimaryVariant">@color/primary_dark</item>
         <item name="colorSecondaryVariant">@color/cyan_dark</item>
 
+        <!-- DrawerLayout pinta la barra de estado con este color -->
+        <item name="android:colorPrimaryDark">@color/surface</item>
+
         <item name="android:windowBackground">@color/background</item>
-        <item name="android:statusBarColor">@color/primary_dark</item>
+        <item name="android:statusBarColor">@color/surface</item>
         <item name="android:navigationBarColor">@color/surface</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+    </style>
+
+    <style name="Theme.QpiqueApp.Login" parent="Theme.QpiqueApp">
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

@@ -1,6 +1,8 @@
 package com.example.qpiqueapp.ui.productos
 
 import android.content.Context
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,12 +15,13 @@ import com.bumptech.glide.Glide
 import com.example.qpiqueapp.R
 import com.example.qpiqueapp.modelo.productos.Productos
 import com.example.qpiqueapp.request.ApiClient
+import java.util.Locale
 
 class ProductosAdapter(
     productos: List<Productos>?,
-    context: Context,
-    inflater: LayoutInflater,
-    listener: OnItemClickListener?
+    private val context: Context,
+    private val inflater: LayoutInflater,
+    private val listener: OnItemClickListener?
 ) : RecyclerView.Adapter<ProductosAdapter.ProductosViewHolder>() {
 
     interface OnItemClickListener {
@@ -26,14 +29,12 @@ class ProductosAdapter(
         fun onEliminar(producto: Productos)
         fun onAgregarCarrito(producto: Productos)
         fun onQuitarCarrito(producto: Productos)
+        fun onVerCodigoBarras(producto: Productos)
     }
 
     private var listaProductos = productos
-    private val context = context
-    private val inflater = LayoutInflater.from(context)
     private val productosAgregadosIds = mutableSetOf<Int>()
-    private val listener = listener
-    private var esAdmin: Boolean
+    private val esAdmin: Boolean
 
     init {
         val rol = ApiClient.leerRol(context)
@@ -46,45 +47,63 @@ class ProductosAdapter(
     }
 
     override fun onBindViewHolder(holder: ProductosViewHolder, position: Int) {
-        val producto = listaProductos!![position]
+        val producto = listaProductos?.getOrNull(position) ?: return
 
-        // Configurar los datos en las vistas
-        holder.tvNombre.text = producto.nombre
-        holder.tvDescripcion.text = producto.descripcion
-        // Formatear el precio
-        val precioFormateado = "\$ %.2f".format(producto.precio)
-        holder.tvPrecio.text = precioFormateado
-        // Formatear el stock
+        holder.tvNombre.text = producto.nombre.orEmpty()
+        holder.tvDescripcion.text = producto.descripcion.orEmpty()
+
+        holder.tvPrecio.text = String.format(Locale.US, "$ %.2f", producto.precio)
+
+        // Estado del Stock y Badge
         val stock = producto.stock
-        if (stock <= 0) {
-            holder.tvStock.text = context.getString(R.string.sin_stock)
-            holder.tvStock.setTextColor(ContextCompat.getColor(context, R.color.red))
-            holder.btnAgregarCarrito.isEnabled = false
-            holder.btnAgregarCarrito.alpha = 0.5f
-        } else if (stock <= 5) {
-            holder.tvStock.text = context.getString(R.string.stock_bajo, stock)
-            holder.tvStock.setTextColor(ContextCompat.getColor(context, R.color.orange))
-            holder.btnAgregarCarrito.isEnabled = true
-            holder.btnAgregarCarrito.alpha = 1f
-        } else {
-            holder.tvStock.text = context.getString(R.string.stock_formato, stock)
-            holder.tvStock.setTextColor(ContextCompat.getColor(context, R.color.green))
-            holder.btnAgregarCarrito.isEnabled = true
-            holder.btnAgregarCarrito.alpha = 1f
+        when {
+            stock <= 0 -> {
+                holder.tvStockBadge.text = context.getString(R.string.sin_stock)
+                holder.tvStockBadge.backgroundTintList = ColorStateList.valueOf(
+                    ContextCompat.getColor(context, R.color.red)
+                )
+                holder.btnAgregarCarrito.isEnabled = false
+                holder.btnAgregarCarrito.alpha = 0.5f
+            }
+            stock <= 5 -> {
+                holder.tvStockBadge.text = context.getString(R.string.stock_bajo, stock)
+                holder.tvStockBadge.backgroundTintList = ColorStateList.valueOf(
+                    ContextCompat.getColor(context, R.color.orange)
+                )
+                holder.btnAgregarCarrito.isEnabled = true
+                holder.btnAgregarCarrito.alpha = 1f
+            }
+            else -> {
+                holder.tvStockBadge.text = context.getString(R.string.stock_formato, stock)
+                holder.tvStockBadge.backgroundTintList = ColorStateList.valueOf(
+                    Color.parseColor("#B3141E2E")
+                )
+                holder.btnAgregarCarrito.isEnabled = true
+                holder.btnAgregarCarrito.alpha = 1f
+            }
         }
 
-        // Cargar la imagen desde la URL con Glide
+        // Cargar imagen con Glide
         Glide.with(holder.itemView)
             .load(ApiClient.urlImagen(producto.imagenUrl))
-            .placeholder(R.drawable.ic_productos)
+            .placeholder(R.drawable.bg_image_placeholder)
             .error(R.drawable.ic_productos)
             .into(holder.imgPortada)
 
-        actualizarBotonCarrito(holder.btnAgregarCarrito, producto)
+        // Botón Agregar / Quitar del carrito
+        val estaAgregado = productosAgregadosIds.contains(producto.id)
+        if (estaAgregado) {
+            holder.btnAgregarCarrito.text = context.getString(R.string.quitar)
+            holder.btnAgregarCarrito.setBackgroundColor(ContextCompat.getColor(context, R.color.error_container))
+            holder.btnAgregarCarrito.setTextColor(ContextCompat.getColor(context, R.color.on_error_container))
+        } else {
+            holder.btnAgregarCarrito.text = context.getString(R.string.agregar)
+            holder.btnAgregarCarrito.setBackgroundColor(ContextCompat.getColor(context, R.color.primary_light))
+            holder.btnAgregarCarrito.setTextColor(ContextCompat.getColor(context, R.color.primary))
+        }
+
         holder.btnAgregarCarrito.setOnClickListener {
             if (listener != null) {
-                // El ViewModel es la fuente de verdad: su observador actualiza el estado
-                // del botón cuando el carrito cambia (también si no hay stock).
                 if (productosAgregadosIds.contains(producto.id)) {
                     listener.onQuitarCarrito(producto)
                 } else {
@@ -92,40 +111,29 @@ class ProductosAdapter(
                 }
             }
         }
+
+        holder.btnCodigoBarras.setOnClickListener { listener?.onVerCodigoBarras(producto) }
+
+        // Acciones de administración
         if (esAdmin) {
-            holder.btnEliminar.visibility = View.VISIBLE
-            holder.btnEditar.visibility = View.VISIBLE
+            holder.layoutAdminAcciones.visibility = View.VISIBLE
+            holder.btnEditar.setOnClickListener { listener?.onEditar(producto) }
+            holder.btnEliminar.setOnClickListener { listener?.onEliminar(producto) }
         } else {
-            holder.btnEliminar.visibility = View.GONE
-            holder.btnEditar.visibility = View.GONE
-        }
-        holder.btnEditar.setOnClickListener {
-            if (listener != null) {
-                listener.onEditar(producto)
-            }
-        }
-        holder.btnEliminar.setOnClickListener {
-            if (listener != null) {
-                listener.onEliminar(producto)
-            }
+            holder.layoutAdminAcciones.visibility = View.GONE
         }
     }
 
     override fun getItemCount(): Int = listaProductos?.size ?: 0
 
-    private fun actualizarBotonCarrito(boton: Button, producto: Productos) {
-        boton.text = context.getString(
-            if (productosAgregadosIds.contains(producto.id)) R.string.quitar else R.string.agregar
-        )
-        boton.setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_shopping_cart, 0, 0, 0)
-    }
-
-    inner class ProductosViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    class ProductosViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val tvNombre: TextView = itemView.findViewById(R.id.tvNombre)
         val tvPrecio: TextView = itemView.findViewById(R.id.tvPrecio)
         val tvDescripcion: TextView = itemView.findViewById(R.id.tvDescripcion)
-        val tvStock: TextView = itemView.findViewById(R.id.tvStock)
+        val tvStockBadge: TextView = itemView.findViewById(R.id.tvStockBadge)
         val imgPortada: ImageView = itemView.findViewById(R.id.imgPortada)
+        val layoutAdminAcciones: View = itemView.findViewById(R.id.layoutAdminAcciones)
+        val btnCodigoBarras: ImageView = itemView.findViewById(R.id.btnCodigoBarras)
         val btnEditar: ImageView = itemView.findViewById(R.id.btnEditar)
         val btnEliminar: ImageView = itemView.findViewById(R.id.btnEliminar)
         val btnAgregarCarrito: Button = itemView.findViewById(R.id.btnAgregarCarrito)

@@ -22,17 +22,21 @@ class ClientesViewModel(application: Application) : AndroidViewModel(application
 
     private val acumulados = mutableListOf<Clientes>()
     private var page = 1
-    private var pageSize = 6
+    private var pageSize = 12
     private var ultimaPagina = false
     private var search = ""
+    private var llamadaActual: Call<ClientesResponse>? = null
 
     fun cargarInicial() {
+        llamadaActual?.cancel()
         resetear()
         cargarClientes()
     }
 
     fun buscar(texto: String?) {
-        search = texto?.trim().orEmpty()
+        val nuevoTexto = texto?.trim().orEmpty()
+        if (nuevoTexto == search && !acumulados.isEmpty()) return
+        search = nuevoTexto
         cargarInicial()
     }
 
@@ -45,6 +49,7 @@ class ClientesViewModel(application: Application) : AndroidViewModel(application
     private fun resetear() {
         page = 1
         ultimaPagina = false
+        cargando.value = false
         acumulados.clear()
         listaClientes.value = ArrayList()
     }
@@ -56,37 +61,38 @@ class ClientesViewModel(application: Application) : AndroidViewModel(application
         val token = ApiClient.leerToken(getApplication<Application>())
         val authHeader = "Bearer " + token
 
-        ApiClient.getInmoServicio()
-            .getClientes(authHeader, page, pageSize, search)
-            .enqueue(object : Callback<ClientesResponse> {
-                override fun onResponse(
-                    call: Call<ClientesResponse>,
-                    response: Response<ClientesResponse>
-                ) {
-                    cargando.value = false
-                    if (!response.isSuccessful || response.body() == null) {
-                        error.value = getApplication<Application>().getString(R.string.error_respuesta)
-                        return
-                    }
-                    error.value = null
-                    if (response.isSuccessful && response.body() != null) {
-                        val body = response.body()!!
-                        val nuevos = body.clientes
-                        total.value = body.total
-                        if (nuevos.isNullOrEmpty()) {
-                            ultimaPagina = true
-                            return
-                        }
-                        acumulados.addAll(nuevos)
-                        listaClientes.value = ArrayList(acumulados)
-                    }
-                }
+        val call = ApiClient.getInmoServicio().getClientes(authHeader, page, pageSize, search)
+        llamadaActual = call
 
-                override fun onFailure(call: Call<ClientesResponse>, t: Throwable) {
-                    cargando.value = false
-                    Log.e("ClientesVM", "Fallo en la llamada a la API", t)
-                    error.value = getApplication<Application>().getString(R.string.error_conexion)
+        call.enqueue(object : Callback<ClientesResponse> {
+            override fun onResponse(
+                call: Call<ClientesResponse>,
+                response: Response<ClientesResponse>
+            ) {
+                if (call.isCanceled) return
+                cargando.value = false
+                if (!response.isSuccessful || response.body() == null) {
+                    error.value = getApplication<Application>().getString(R.string.error_respuesta)
+                    return
                 }
-            })
+                error.value = null
+                val body = response.body()!!
+                val nuevos = body.clientes
+                total.value = body.total
+                if (nuevos.isNullOrEmpty()) {
+                    ultimaPagina = true
+                    return
+                }
+                acumulados.addAll(nuevos)
+                listaClientes.value = ArrayList(acumulados)
+            }
+
+            override fun onFailure(call: Call<ClientesResponse>, t: Throwable) {
+                if (call.isCanceled) return
+                cargando.value = false
+                Log.e("ClientesVM", "Fallo en la llamada a la API", t)
+                error.value = getApplication<Application>().getString(R.string.error_conexion)
+            }
+        })
     }
 }

@@ -16,6 +16,7 @@
     <color name="primary_dark">#1746A2</color>
     <color name="primary_light">#E8F0FE</color>
     <color name="on_primary">#FFFFFF</color>
+    <color name="on_primary_muted">#DCE7FA</color>
     <color name="on_primary_container">#1746A2</color>
     <color name="secondary">#0891B2</color>
     <color name="secondary_light">#E0F6FA</color>
@@ -35,6 +36,16 @@
     <color name="warning">#B45309</color>
     <color name="error">#C62828</color>
     <color name="on_error">#FFFFFF</color>
+
+    <!-- Acentos y contenedores de estado (resumen del día) -->
+    <color name="accent">#B45309</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="success_container">#DCFCE7</color>
+    <color name="on_success_container">#14532D</color>
+    <color name="warning_container">#FEF3C7</color>
+    <color name="on_warning_container">#78350F</color>
+    <color name="error_container">#FFDAD6</color>
+    <color name="on_error_container">#93000A</color>
 
     <!-- Navegación y capas -->
     <color name="nav_selected">#2563EB</color>

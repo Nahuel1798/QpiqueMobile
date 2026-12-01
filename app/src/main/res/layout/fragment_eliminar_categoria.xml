@@ -70,12 +70,11 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnConfirmar"
-            style="@style/Widget.Qpique.Button"
+            style="@style/Widget.Qpique.Button.Danger"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_24"
-            android:text="@string/confirmar_eliminacion"
-            app:backgroundTint="@color/error" />
+            android:text="@string/confirmar_eliminacion" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCancelar"

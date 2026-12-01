@@ -25,6 +25,7 @@ class CrearProductoViewModel(application: Application) : AndroidViewModel(applic
     val loading = MutableLiveData(false)
     val mensaje = MutableLiveData<String?>()
     val volverAtras = MutableLiveData<Boolean>()
+    val productoCreado = MutableLiveData<Productos?>()
 
     // Imagen
     fun setImagen(uri: Uri?) {
@@ -93,6 +94,7 @@ class CrearProductoViewModel(application: Application) : AndroidViewModel(applic
 
         val imagenPart = crearImagenPart(imagenSeleccionada.value, "producto")
         if (imagenPart == null) {
+            loading.value = false
             mensaje.value = "Error al procesar la imagen"
             return
         }
@@ -110,9 +112,10 @@ class CrearProductoViewModel(application: Application) : AndroidViewModel(applic
             .enqueue(object : Callback<Productos> {
                 override fun onResponse(call: Call<Productos>, response: Response<Productos>) {
                     loading.postValue(false)
-                    if (response.isSuccessful) {
+                    val producto = response.body()
+                    if (response.isSuccessful && producto != null) {
                         mensaje.postValue("Producto creado correctamente")
-                        volverAtras.postValue(true)
+                        productoCreado.postValue(producto)
                     } else {
                         mensaje.postValue("Error al crear producto")
                     }

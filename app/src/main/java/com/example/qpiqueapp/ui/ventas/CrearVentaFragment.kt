@@ -12,11 +12,10 @@ import androidx.navigation.fragment.NavHostFragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.qpiqueapp.R
 import com.example.qpiqueapp.databinding.FragmentCrearVentaBinding
-import com.example.qpiqueapp.modelo.productos.Productos
+import com.example.qpiqueapp.modelo.venta.MetodoPago
 import com.example.qpiqueapp.ui.productos.CarritoAdapter
 import com.example.qpiqueapp.ui.productos.CarritoViewModel
 import java.util.ArrayList
-import java.util.Locale
 
 class CrearVentaFragment : Fragment() {
 
@@ -26,6 +25,7 @@ class CrearVentaFragment : Fragment() {
     private lateinit var crearVentaViewModel: CrearVentaViewModel
     private lateinit var ventasViewModel: VentasViewModel
     private lateinit var adapter: CarritoAdapter
+    private var metodoPagoSeleccionado = MetodoPago.EFECTIVO
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -43,7 +43,7 @@ class CrearVentaFragment : Fragment() {
         crearVentaViewModel = ViewModelProvider(requireActivity())[CrearVentaViewModel::class.java]
         ventasViewModel = ViewModelProvider(requireActivity())[VentasViewModel::class.java]
 
-        // Adapter solo lectura
+        // Adapter solo lectura para la vista previa de productos
         adapter = CarritoAdapter(ArrayList(), null)
         binding.rvProductosVenta.layoutManager = LinearLayoutManager(requireContext())
         binding.rvProductosVenta.adapter = adapter
@@ -51,24 +51,45 @@ class CrearVentaFragment : Fragment() {
         // Observa carrito
         carritoViewModel.carrito.observe(viewLifecycleOwner) { lista ->
             adapter.setLista(ArrayList(lista.orEmpty()))
-            binding.tvCarritoVacio.visibility =
-                if (lista.isNullOrEmpty()) View.VISIBLE else View.GONE
+            val esVacio = lista.isNullOrEmpty()
+            binding.tvCarritoVacio.visibility = if (esVacio) View.VISIBLE else View.GONE
+            binding.rvProductosVenta.visibility = if (esVacio) View.GONE else View.VISIBLE
+
+            val totalItems = carritoViewModel.getCantidadItems()
+            binding.tvCantidadItems.text = getString(R.string.formato_items_total, totalItems)
         }
 
         // Observa total
         carritoViewModel.total.observe(viewLifecycleOwner) { total ->
-            binding.tvTotal.text = "\$ " + String.format(Locale.US, "%.2f", total)
+            binding.tvTotal.text = getString(R.string.formato_importe, total)
         }
 
         // Observa cliente seleccionado
         ventasViewModel.clienteSeleccionado.observe(viewLifecycleOwner) { cliente ->
             if (cliente != null) {
+                binding.tvClienteNombre.text = getString(
+                    R.string.formato_nombre_completo,
+                    cliente.nombre,
+                    cliente.apellido
+                )
+                binding.tvClienteEmail.text = cliente.email
                 binding.actCliente.setText("${cliente.nombre} ${cliente.apellido}")
-                binding.actCliente.isEnabled = false
                 crearVentaViewModel.setCliente(cliente)
             } else {
-                binding.actCliente.setText("Sin cliente seleccionado")
-                binding.actCliente.isEnabled = true
+                binding.tvClienteNombre.text = getString(R.string.sin_cliente_seleccionado)
+                binding.tvClienteEmail.text = getString(R.string.sin_cliente_sub)
+                binding.actCliente.setText("")
+            }
+        }
+
+        // Selector de método de pago
+        binding.toggleMetodoPago.check(R.id.btnPagoEfectivo)
+        binding.toggleMetodoPago.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            metodoPagoSeleccionado = when (checkedId) {
+                R.id.btnPagoMercadoPago -> MetodoPago.MERCADO_PAGO
+                R.id.btnPagoTarjeta -> MetodoPago.TARJETA
+                else -> MetodoPago.EFECTIVO
             }
         }
 
@@ -85,15 +106,21 @@ class CrearVentaFragment : Fragment() {
                 return@setOnClickListener
             }
 
-            crearVentaViewModel.crearVenta(carrito)
+            crearVentaViewModel.crearVenta(carrito, metodoPagoSeleccionado)
         }
 
         crearVentaViewModel.cargando.observe(viewLifecycleOwner) { guardando ->
             binding.btnCrearVenta.isEnabled = !guardando
             binding.btnCrearVenta.alpha = if (guardando) 0.6f else 1f
+            binding.btnCrearVenta.text = if (guardando) {
+                getString(R.string.procesando_venta)
+            } else {
+                getString(R.string.confirmar_venta)
+            }
+            binding.progressCrearVenta.visibility = if (guardando) View.VISIBLE else View.GONE
         }
 
-        // Observa estado de venta
+        // Observa estado de creación de venta
         crearVentaViewModel.ventaCreada.observe(viewLifecycleOwner) { creada ->
             if (creada == true) {
                 Toast.makeText(requireContext(), R.string.venta_creada, Toast.LENGTH_SHORT).show()

@@ -2,9 +2,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
-        android:id="@+id/menu_usuario"
-        android:title="@string/menu_perfil"
-        android:icon="@drawable/ic_perfil"
+        android:id="@+id/nav_settings"
+        android:icon="@drawable/ic_categoria"
+        android:title="@string/menu_settings"
         app:showAsAction="never" />
 
+    <item
+        android:id="@+id/usuariosFragment2"
+        android:icon="@drawable/ic_clientes"
+        android:title="@string/menu_usuarios"
+        app:showAsAction="never" />
 </menu>

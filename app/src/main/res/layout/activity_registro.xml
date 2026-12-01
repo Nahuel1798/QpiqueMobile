@@ -29,9 +29,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/registro_titulo"
                 android:textAlignment="center"
-                android:textColor="@color/white"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+                android:textAppearance="@style/TextAppearance.Qpique.BrandTitle" />
 
             <TextView
                 android:layout_width="match_parent"
@@ -39,8 +37,7 @@
                 android:layout_marginTop="@dimen/space_4"
                 android:text="@string/registro_subtitulo"
                 android:textAlignment="center"
-                android:textColor="#DCE7FA"
-                android:textSize="14sp" />
+                android:textAppearance="@style/TextAppearance.Qpique.BrandSubtitle" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"

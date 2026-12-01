@@ -9,17 +9,112 @@
     android:paddingStart="@dimen/screen_padding"
     android:paddingTop="@dimen/space_16"
     android:paddingEnd="@dimen/screen_padding"
-    android:paddingBottom="@dimen/space_16"
+    android:paddingBottom="@dimen/screen_padding"
     tools:context=".ui.productos.CarritoFragment">
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnSeleccionarCliente"
-        style="@style/Widget.Qpique.Button.Outlined"
+    <!-- Encabezado de la pantalla del Carrito -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/seleccionar_cliente"
-        app:icon="@drawable/ic_person" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ver_carrito"
+                android:textAppearance="@style/TextAppearance.Qpique.SectionTitle" />
+
+            <TextView
+                android:id="@+id/tvSubtituloCarrito"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/form_nueva_venta_sub"
+                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                android:textColor="@color/on_surface_variant" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnVaciarCarrito"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/vaciar_carrito"
+            android:textColor="@color/error"
+            android:visibility="gone"
+            app:icon="@drawable/ic_delete"
+            app:iconTint="@color/error"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <!-- Estado: Sin cliente seleccionado -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/layoutSinCliente"
+        style="@style/Widget.Qpique.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12"
+        android:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="@dimen/space_12">
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_empty_circle"
+                android:contentDescription="@null"
+                android:padding="8dp"
+                android:src="@drawable/ic_person"
+                app:tint="@color/primary" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_12"
+                android:layout_marginEnd="@dimen/space_8"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sin_cliente_seleccionado"
+                    android:textAppearance="@style/TextAppearance.Material3.TitleSmall"
+                    android:textColor="@color/on_surface"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sin_cliente_sub"
+                    android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                    android:textColor="@color/on_surface_variant" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSeleccionarCliente"
+                style="@style/Widget.Qpique.Button.Tonal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/seleccionar_cliente"
+                android:textSize="13sp"
+                app:icon="@drawable/ic_person" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Estado: Cliente seleccionado -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardCliente"
         style="@style/Widget.Qpique.Card"
@@ -27,59 +122,84 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_12"
         android:visibility="gone"
+        app:cardBackgroundColor="@color/surface"
+        app:strokeColor="@color/primary"
+        app:strokeWidth="1dp"
         tools:visibility="visible">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
             android:padding="@dimen/space_12">
 
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_empty_circle"
+                android:contentDescription="@null"
+                android:padding="8dp"
+                android:src="@drawable/ic_person"
+                app:tint="@color/primary" />
+
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_marginStart="@dimen/space_12"
+                android:layout_marginEnd="@dimen/space_8"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:text="@string/cliente_seleccionado"
                     android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
                     android:textColor="@color/primary"
                     android:textStyle="bold" />
 
-                <ImageButton
-                    android:id="@+id/btnQuitarCliente"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="@string/quitar_cliente"
-                    android:src="@drawable/ic_close"
-                    app:tint="@color/error" />
+                <TextView
+                    android:id="@+id/tvClienteNombre"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                    android:textColor="@color/on_surface"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    tools:text="Juan Pérez" />
+
+                <TextView
+                    android:id="@+id/tvClienteEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                    android:textColor="@color/on_surface_variant"
+                    tools:text="juan@email.com" />
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/tvClienteNombre"
-                android:layout_width="match_parent"
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCambiarCliente"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_4"
-                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                android:textColor="@color/on_surface"
-                android:textStyle="bold"
-                tools:text="Juan Pérez" />
+                android:text="@string/cambiar_cliente"
+                android:textSize="12sp" />
 
-            <TextView
-                android:id="@+id/tvClienteEmail"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                android:textColor="@color/on_surface_variant"
-                tools:text="juan@email.com" />
+            <ImageButton
+                android:id="@+id/btnQuitarCliente"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/quitar_cliente"
+                android:padding="6dp"
+                android:src="@drawable/ic_close"
+                app:tint="@color/error" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Lista de Productos y Estado Vacío -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -106,11 +226,11 @@
             tools:visibility="visible">
 
             <ImageView
-                android:layout_width="72dp"
-                android:layout_height="72dp"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
                 android:background="@drawable/bg_empty_circle"
                 android:contentDescription="@null"
-                android:padding="18dp"
+                android:padding="20dp"
                 android:src="@drawable/ic_shopping_cart"
                 app:tint="@color/primary" />
 
@@ -121,6 +241,7 @@
                 android:text="@string/carrito_vacio"
                 android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
                 android:textColor="@color/on_surface"
+                android:textSize="18sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -131,9 +252,19 @@
                 android:textAlignment="center"
                 android:textAppearance="@style/TextAppearance.Material3.BodySmall"
                 android:textColor="@color/on_surface_variant" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnExplorarProductos"
+                style="@style/Widget.Qpique.Button.Tonal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:text="@string/explorar_productos"
+                app:icon="@drawable/ic_productos" />
         </LinearLayout>
     </FrameLayout>
 
+    <!-- Tarjeta de Resumen y Confirmación -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardTotal"
         style="@style/Widget.Qpique.Card"
@@ -153,20 +284,34 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/labelTotal"
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/total"
-                    android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
-                    android:textColor="@color/on_surface_variant" />
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/labelTotal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/total"
+                        android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                        android:textColor="@color/on_surface_variant" />
+
+                    <TextView
+                        android:id="@+id/tvCantidadItemsTotal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                        android:textColor="@color/on_surface_variant"
+                        tools:text="3 productos" />
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/tvTotal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
+                    android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall"
                     android:textColor="@color/primary"
                     android:textStyle="bold"
                     tools:text="$ 1.250,50" />

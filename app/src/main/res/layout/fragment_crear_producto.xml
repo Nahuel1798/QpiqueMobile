@@ -26,6 +26,88 @@
             android:text="@string/form_nuevo_producto_sub"
             android:textAppearance="@style/TextAppearance.Qpique.FormSubtitle" />
 
+        <!-- Tarjeta de Imagen del Producto -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Qpique.FormCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="@dimen/space_16">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_12"
+                    android:text="@string/form_imagen"
+                    android:textAppearance="@style/TextAppearance.Qpique.SectionLabel" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="160dp"
+                    android:layout_height="160dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/outline"
+                    app:strokeWidth="1dp">
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <ImageView
+                            android:id="@+id/ivProductoImagen"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_image_placeholder"
+                            android:contentDescription="@string/portada_producto"
+                            android:scaleType="centerCrop"
+                            tools:srcCompat="@tools:sample/backgrounds/scenic" />
+
+                        <!-- Icono y placeholder cuando no hay imagen -->
+                        <LinearLayout
+                            android:id="@+id/layoutPlaceholderImagen"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="@dimen/space_12">
+
+                            <ImageView
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_camera_black_24dp"
+                                app:tint="@color/on_surface_variant" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/space_4"
+                                android:gravity="center"
+                                android:text="@string/sin_imagen_seleccionada"
+                                android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
+                                android:textColor="@color/on_surface_variant" />
+                        </LinearLayout>
+                    </FrameLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSeleccionarImagen"
+                    style="@style/Widget.Qpique.Button.Tonal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_12"
+                    android:text="@string/seleccionar_imagen"
+                    app:icon="@drawable/ic_camera_black_24dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Tarjeta de Información General -->
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.Qpique.FormCard"
             android:layout_width="match_parent"
@@ -37,6 +119,13 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="@dimen/space_16">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_12"
+                    android:text="@string/form_datos_principales"
+                    android:textAppearance="@style/TextAppearance.Qpique.SectionLabel" />
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilNombre"
@@ -54,6 +143,25 @@
                         android:imeOptions="actionNext"
                         android:inputType="textCapWords"
                         android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Categoría con Exposed Dropdown Menu -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilCategoria"
+                    style="@style/Widget.Qpique.TextInputLayout.ExposedDropdownMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_12"
+                    android:hint="@string/categoria"
+                    app:startIconDrawable="@drawable/ic_categoria"
+                    app:startIconTint="@color/primary">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/actvCategoria"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        tools:ignore="LabelFor" />
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
@@ -76,11 +184,32 @@
                         android:lines="3"
                         android:maxLines="5" />
                 </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Tarjeta de Precio y Stock -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Qpique.FormCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_16">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_12"
+                    android:text="@string/form_precio_stock"
+                    android:textAppearance="@style/TextAppearance.Qpique.SectionLabel" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_12"
                     android:baselineAligned="false"
                     android:orientation="horizontal">
 
@@ -92,7 +221,8 @@
                         android:layout_marginEnd="@dimen/space_8"
                         android:layout_weight="1"
                         android:hint="@string/precio"
-                        app:prefixText="$">
+                        app:prefixText="$"
+                        app:prefixTextColor="@color/primary">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etPrecio"
@@ -121,51 +251,6 @@
                             android:maxLines="1" />
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
-
-                <TextView
-                    android:id="@+id/labelCategorias"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_16"
-                    android:text="@string/categoria"
-                    android:textAppearance="@style/TextAppearance.Qpique.SectionLabel" />
-
-                <Spinner
-                    android:id="@+id/spCategorias"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="@dimen/space_8"
-                    android:background="@drawable/bg_spinner"
-                    android:paddingStart="@dimen/space_12"
-                    android:paddingEnd="@dimen/space_12" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_24"
-                    android:text="@string/form_imagen"
-                    android:textAppearance="@style/TextAppearance.Qpique.SectionLabel" />
-
-                <ImageView
-                    android:id="@+id/ivProductoImagen"
-                    android:layout_width="140dp"
-                    android:layout_height="140dp"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="@dimen/space_12"
-                    android:background="@drawable/bg_image_placeholder"
-                    android:contentDescription="@string/portada_producto"
-                    android:scaleType="centerCrop"
-                    tools:src="@tools:sample/backgrounds/scenic" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnSeleccionarImagen"
-                    style="@style/Widget.Qpique.Button.Tonal"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="@dimen/space_12"
-                    android:text="@string/seleccionar_imagen"
-                    app:icon="@drawable/ic_camera_black_24dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -177,9 +262,8 @@
             android:layout_marginTop="@dimen/space_24"
             android:text="@string/guardar_producto" />
 
-        <ProgressBar
+        <com.google.android.material.progressindicator.CircularProgressIndicator
             android:id="@+id/progress"
-            style="?android:attr/progressBarStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"

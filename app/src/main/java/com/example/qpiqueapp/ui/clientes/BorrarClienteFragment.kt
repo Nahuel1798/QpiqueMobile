@@ -28,7 +28,10 @@ class BorrarClienteFragment : Fragment() {
         @Suppress("DEPRECATION")
         val cliente = arguments?.getSerializable("cliente") as Clientes
 
-        binding.tvMensaje.text = "¿Desea eliminar el cliente " + cliente.nombre + "?"
+        val nombreCompleto = listOfNotNull(cliente.nombre?.trim(), cliente.apellido?.trim())
+            .filter { it.isNotEmpty() }
+            .joinToString(" ")
+        binding.tvMensaje.text = "¿Desea eliminar el cliente $nombreCompleto?"
 
         configurarUI(cliente)
         observarViewModel()

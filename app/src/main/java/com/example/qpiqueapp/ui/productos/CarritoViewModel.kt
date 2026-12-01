@@ -43,6 +43,8 @@ class CarritoViewModel(application: Application) : AndroidViewModel(application)
 
     // Actualizar cantidad (desde Adapter)
     fun actualizarCantidad() {
+        // Reemitimos la lista para que los badges del carrito se actualicen al cambiar unidades.
+        carrito.value = carrito.value?.toList()
         calcularTotal()
     }
 

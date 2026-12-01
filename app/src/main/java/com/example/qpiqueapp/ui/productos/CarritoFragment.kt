@@ -59,7 +59,14 @@ class CarritoFragment : Fragment() {
         // Carrito
         carritoVM.carrito.observe(viewLifecycleOwner) { lista ->
             adapter.setLista(lista)
-            binding.layoutVacio.visibility = if (lista.isEmpty()) View.VISIBLE else View.GONE
+            val esVacio = lista.isEmpty()
+            binding.layoutVacio.visibility = if (esVacio) View.VISIBLE else View.GONE
+            binding.rvCarrito.visibility = if (esVacio) View.GONE else View.VISIBLE
+            binding.btnVaciarCarrito.visibility = if (esVacio) View.GONE else View.VISIBLE
+            binding.cardTotal.visibility = if (esVacio) View.GONE else View.VISIBLE
+
+            val totalItems = carritoVM.getCantidadItems()
+            binding.tvCantidadItemsTotal.text = getString(R.string.formato_items_total, totalItems)
         }
 
         // Total
@@ -79,16 +86,16 @@ class CarritoFragment : Fragment() {
         ventasVM.clienteSeleccionado.observe(viewLifecycleOwner) { cliente ->
             if (cliente != null) {
                 binding.cardCliente.visibility = View.VISIBLE
+                binding.layoutSinCliente.visibility = View.GONE
                 binding.tvClienteNombre.text = getString(
                     R.string.formato_nombre_completo,
                     cliente.nombre,
                     cliente.apellido
                 )
                 binding.tvClienteEmail.text = cliente.email
-                binding.btnSeleccionarCliente.text = getString(R.string.cambiar_cliente)
             } else {
                 binding.cardCliente.visibility = View.GONE
-                binding.btnSeleccionarCliente.text = getString(R.string.seleccionar_cliente)
+                binding.layoutSinCliente.visibility = View.VISIBLE
             }
         }
 
@@ -101,13 +108,16 @@ class CarritoFragment : Fragment() {
             }
         }
 
-        // Botones
-        binding.btnSeleccionarCliente.setOnClickListener {
+        // Botones de selección de cliente
+        val seleccionarClienteListener = View.OnClickListener {
             val args = Bundle()
             args.putBoolean("modoSeleccion", true)
             NavHostFragment.findNavController(this)
                 .navigate(R.id.action_carritoFragment_to_nav_slideshow, args)
         }
+
+        binding.btnSeleccionarCliente.setOnClickListener(seleccionarClienteListener)
+        binding.btnCambiarCliente.setOnClickListener(seleccionarClienteListener)
 
         binding.btnQuitarCliente.setOnClickListener {
             ventasVM.deseleccionarCliente()
@@ -116,6 +126,24 @@ class CarritoFragment : Fragment() {
                 R.string.cliente_deseleccionado,
                 Toast.LENGTH_SHORT
             ).show()
+        }
+
+        // Botón vaciar carrito
+        binding.btnVaciarCarrito.setOnClickListener {
+            carritoVM.limpiarCarrito()
+            Toast.makeText(
+                requireContext(),
+                R.string.vaciar_carrito_confirmacion,
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+
+        // Botón explorar productos en estado vacío
+        binding.btnExplorarProductos.setOnClickListener {
+            val navHostController = NavHostFragment.findNavController(this)
+            if (!navHostController.popBackStack()) {
+                navHostController.navigate(R.id.nav_transform)
+            }
         }
 
         binding.btnConfirmarCompra.setOnClickListener {

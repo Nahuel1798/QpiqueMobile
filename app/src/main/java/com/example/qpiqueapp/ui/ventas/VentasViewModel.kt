@@ -26,6 +26,7 @@ class VentasViewModel(application: Application) : AndroidViewModel(application) 
     private val filtroTexto = MutableLiveData<String?>()
 
     val cargandoLiveData = MutableLiveData(false)
+    val totalVentas = MutableLiveData(0)
     val error = MutableLiveData<String?>(null)
 
     private var currentPage = 1
@@ -33,6 +34,7 @@ class VentasViewModel(application: Application) : AndroidViewModel(application) 
     private var cargando = false
     private var ultimaPagina = false
     private var requestId = 0
+    private var llamadaActual: Call<VentasPaginadasResponse>? = null
 
     fun isLoading(): Boolean = cargando
 
@@ -54,7 +56,9 @@ class VentasViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun buscar(texto: String?) {
-        filtroTexto.value = if (texto == null || texto.trim().isEmpty()) null else texto.trim()
+        val nuevoTexto = if (texto.isNullOrBlank()) null else texto.trim()
+        if (nuevoTexto == filtroTexto.value && !ventasAcumuladas.isEmpty()) return
+        filtroTexto.value = nuevoTexto
         reiniciarCarga()
     }
 
@@ -68,12 +72,14 @@ class VentasViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private fun reiniciarCarga() {
+        llamadaActual?.cancel()
         currentPage = 1
         ultimaPagina = false
         cargando = false
         requestId++
 
         error.value = null
+        totalVentas.value = 0
         ventasAcumuladas.clear()
         ventas.value = emptyList()
 
@@ -89,64 +95,62 @@ class VentasViewModel(application: Application) : AndroidViewModel(application) 
         val token = "Bearer " + ApiClient.leerToken(getApplication<Application>())
 
         val dia = filtroFecha.value
-        Log.d("VentasVM", "Enviando dia: $dia")
         val texto = filtroTexto.value
         val clienteObj = clienteSeleccionado.value
         val cliente = clienteObj?.id?.toString()
         val usuarioObj = usuarioSeleccionado.value
         val usuario = usuarioObj?.id
 
-        Log.d("VentasVM", "Enviando dia: $dia")
+        val call = ApiClient.getInmoServicio().getVentas(
+            token,
+            cliente,
+            usuario,
+            texto,
+            dia,
+            null,
+            null,
+            currentPage,
+            pageSize
+        )
+        llamadaActual = call
 
-        ApiClient.getInmoServicio()
-            .getVentas(
-                token,
-                cliente,      // cliente
-                usuario,      // usuario
-                texto,        // producto
-                dia,          // dia (fecha)
-                null,         // fechaDesde
-                null,         // fechaHasta
-                currentPage,
-                pageSize
-            )
-            .enqueue(object : Callback<VentasPaginadasResponse> {
-                override fun onResponse(
-                    call: Call<VentasPaginadasResponse>,
-                    response: Response<VentasPaginadasResponse>
-                ) {
-                    if (id != requestId) return
-                    cargando = false
-                    cargandoLiveData.value = false
+        call.enqueue(object : Callback<VentasPaginadasResponse> {
+            override fun onResponse(
+                call: Call<VentasPaginadasResponse>,
+                response: Response<VentasPaginadasResponse>
+            ) {
+                if (call.isCanceled || id != requestId) return
+                cargando = false
+                cargandoLiveData.value = false
 
-                    val body = response.body()
-                    if (!response.isSuccessful || body == null) {
-                        Log.e("VentasVM", "Respuesta inválida")
-                        error.value = getApplication<Application>().getString(R.string.error_respuesta)
-                        return
-                    }
-                    error.value = null
+                val body = response.body()
+                if (!response.isSuccessful || body == null) {
+                    Log.e("VentasVM", "Respuesta inválida")
+                    error.value = getApplication<Application>().getString(R.string.error_respuesta)
+                    return
+                }
+                error.value = null
 
-                    val nuevas = body.ventas
-                    Log.d("VentasVM", "Ventas recibidas: " + body.ventas?.size)
+                val nuevas = body.ventas
+                totalVentas.value = body.total
 
-                    if (nuevas == null || nuevas.isEmpty()) {
-                        ultimaPagina = true
-                        return
-                    }
-
-                    ventasAcumuladas.addAll(nuevas)
-                    ventas.value = ArrayList(ventasAcumuladas)
-                    currentPage++
+                if (nuevas.isNullOrEmpty()) {
+                    ultimaPagina = true
+                    return
                 }
 
-                override fun onFailure(call: Call<VentasPaginadasResponse>, t: Throwable) {
-                    if (id != requestId) return
-                    cargando = false
-                    cargandoLiveData.value = false
-                    Log.e("VentasVM", "Error cargando ventas", t)
-                    error.value = getApplication<Application>().getString(R.string.error_conexion)
-                }
-            })
+                ventasAcumuladas.addAll(nuevas)
+                ventas.value = ArrayList(ventasAcumuladas)
+                currentPage++
+            }
+
+            override fun onFailure(call: Call<VentasPaginadasResponse>, t: Throwable) {
+                if (call.isCanceled || id != requestId) return
+                cargando = false
+                cargandoLiveData.value = false
+                Log.e("VentasVM", "Error cargando ventas", t)
+                error.value = getApplication<Application>().getString(R.string.error_conexion)
+            }
+        })
     }
 }

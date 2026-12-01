@@ -8,6 +8,7 @@ import com.example.qpiqueapp.R
 import com.example.qpiqueapp.modelo.clientes.Clientes
 import com.example.qpiqueapp.modelo.productos.Productos
 import com.example.qpiqueapp.modelo.venta.DetalleVentaRequest
+import com.example.qpiqueapp.modelo.venta.MetodoPago
 import com.example.qpiqueapp.modelo.venta.VentaCrearRequest
 import com.example.qpiqueapp.request.ApiClient
 import okhttp3.ResponseBody
@@ -30,7 +31,7 @@ class CrearVentaViewModel(application: Application) : AndroidViewModel(applicati
     fun getCliente(): Clientes? = clienteActual
 
     // Metodos
-    fun crearVenta(carrito: List<Productos>?) {
+    fun crearVenta(carrito: List<Productos>?, metodoPago: String = MetodoPago.EFECTIVO) {
         if (cargando.value == true) return
         ventaCreada.value = false
 
@@ -54,7 +55,11 @@ class CrearVentaViewModel(application: Application) : AndroidViewModel(applicati
             detalles.add(DetalleVentaRequest(p.id, p.cantidad))
         }
 
-        val request = VentaCrearRequest(cliente.id, detalles)
+        val request = VentaCrearRequest(
+            clienteId = cliente.id,
+            metodoPago = MetodoPago.normalizar(metodoPago),
+            detalles = detalles
+        )
 
         ApiClient.getInmoServicio()
             .crearVenta("Bearer $token", request)

@@ -63,6 +63,7 @@ class EditarClienteFragment : Fragment() {
         }
 
         vm.loading.observe(viewLifecycleOwner) { loading ->
+            binding.progressBar.visibility = if (loading == true) View.VISIBLE else View.GONE
             binding.btnGuardar.isEnabled = loading != true
         }
     }

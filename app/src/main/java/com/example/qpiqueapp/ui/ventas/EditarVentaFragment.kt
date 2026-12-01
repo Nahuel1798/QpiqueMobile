@@ -13,6 +13,7 @@ import com.example.qpiqueapp.R
 import com.example.qpiqueapp.databinding.FragmentEditarVentaBinding
 import com.example.qpiqueapp.modelo.productos.Productos
 import com.example.qpiqueapp.modelo.venta.DetalleVenta
+import com.example.qpiqueapp.modelo.venta.MetodoPago
 import com.example.qpiqueapp.modelo.venta.Ventas
 import java.util.ArrayList
 import java.util.Locale
@@ -26,6 +27,7 @@ class EditarVentaFragment : Fragment() {
     private var ventaId = 0
     private val detalles = ArrayList<DetalleVenta>()
     private lateinit var adapter: EditarVentaAdapter
+    private var metodoPagoSeleccionado = MetodoPago.EFECTIVO
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -59,6 +61,17 @@ class EditarVentaFragment : Fragment() {
         binding.recyclerDetalles.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerDetalles.adapter = adapter
 
+        // Selector de método de pago
+        binding.toggleMetodoPago.check(R.id.btnPagoEfectivo)
+        binding.toggleMetodoPago.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            metodoPagoSeleccionado = when (checkedId) {
+                R.id.btnPagoMercadoPago -> MetodoPago.MERCADO_PAGO
+                R.id.btnPagoTarjeta -> MetodoPago.TARJETA
+                else -> MetodoPago.EFECTIVO
+            }
+        }
+
         observarViewModel()
 
         val args = arguments
@@ -76,6 +89,9 @@ class EditarVentaFragment : Fragment() {
                 ventaId = venta.id
 
                 viewModel.setVentaId(ventaId)
+
+                metodoPagoSeleccionado = MetodoPago.normalizar(venta.metodoPago)
+                seleccionarMetodoPago(metodoPagoSeleccionado)
 
                 venta.detalleVentas?.forEach { d ->
                     d.cantidadOriginal = d.cantidad
@@ -107,7 +123,7 @@ class EditarVentaFragment : Fragment() {
                 return@setOnClickListener
             }
 
-            viewModel.editarVenta(viewModel.getVentaId())
+            viewModel.editarVenta(viewModel.getVentaId(), metodoPagoSeleccionado)
             viewModel.limpiar()
             NavHostFragment.findNavController(this).popBackStack(R.id.nav_reflow, false)
         }
@@ -148,6 +164,15 @@ class EditarVentaFragment : Fragment() {
         }
         binding.txtTotal.text =
             getString(R.string.total) + ": \$ " + String.format(Locale.US, "%.2f", total)
+    }
+
+    private fun seleccionarMetodoPago(metodoPago: String) {
+        val idBoton = when (MetodoPago.normalizar(metodoPago)) {
+            MetodoPago.MERCADO_PAGO -> R.id.btnPagoMercadoPago
+            MetodoPago.TARJETA -> R.id.btnPagoTarjeta
+            else -> R.id.btnPagoEfectivo
+        }
+        binding.toggleMetodoPago.check(idBoton)
     }
 
     override fun onDestroyView() {

@@ -14,7 +14,7 @@ import com.example.qpiqueapp.request.ApiClient
 
 class CategoriasAdapter(
     private var listaCategorias: List<Categorias>?,
-    context: Context,
+    private val context: Context,
     @Suppress("UNUSED_PARAMETER") inflater: LayoutInflater,
     private val listener: OnItemClickListener?
 ) : RecyclerView.Adapter<CategoriasAdapter.CategoriasViewHolder>() {
@@ -32,14 +32,20 @@ class CategoriasAdapter(
     }
 
     override fun onBindViewHolder(holder: CategoriasViewHolder, position: Int) {
-        val categoria = listaCategorias!![position]
+        val categoria = listaCategorias?.getOrNull(position) ?: return
 
-        holder.tvNombre.text = categoria.nombre
+        holder.tvNombre.text = categoria.nombre.orEmpty()
+        holder.tvCategoriaId.text = "Categoría #${categoria.id}"
+
         Glide.with(holder.itemView)
             .load(ApiClient.urlImagen(categoria.imagenUrl))
-            .placeholder(R.drawable.ic_categoria)
+            .placeholder(R.drawable.bg_image_placeholder)
             .error(R.drawable.ic_categoria)
             .into(holder.imgPortada)
+
+        holder.itemView.setOnClickListener {
+            listener?.onEditar(categoria)
+        }
 
         holder.btnEditar.setOnClickListener {
             listener?.onEditar(categoria)
@@ -52,8 +58,9 @@ class CategoriasAdapter(
 
     override fun getItemCount(): Int = listaCategorias?.size ?: 0
 
-    inner class CategoriasViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+    class CategoriasViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val tvNombre: TextView = itemView.findViewById(R.id.tvNombre)
+        val tvCategoriaId: TextView = itemView.findViewById(R.id.tvCategoriaId)
         val imgPortada: ImageView = itemView.findViewById(R.id.imgPortada)
         val btnEditar: ImageView = itemView.findViewById(R.id.btnEditar)
         val btnEliminar: ImageView = itemView.findViewById(R.id.btnEliminar)

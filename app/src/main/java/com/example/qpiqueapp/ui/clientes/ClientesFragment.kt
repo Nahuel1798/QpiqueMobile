@@ -9,7 +9,7 @@ import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.NavHostFragment
-import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.qpiqueapp.R
 import com.example.qpiqueapp.databinding.FragmentClientesBinding
@@ -35,12 +35,22 @@ class ClientesFragment : Fragment() {
         vm = ViewModelProvider(this)[ClientesViewModel::class.java]
         ventasViewModel = ViewModelProvider(requireActivity())[VentasViewModel::class.java]
 
-        val glm = GridLayoutManager(requireContext(), 2)
-        binding.listaClientes.layoutManager = glm
-
         if (arguments != null) {
             modoSeleccion = arguments?.getBoolean("modoSeleccion", false) ?: false
         }
+
+        configurarUI()
+        observarViewModel()
+
+        vm.cargarInicial()
+
+        return binding.root
+    }
+
+    private fun configurarUI() {
+        binding.listaClientes.layoutManager = LinearLayoutManager(requireContext())
+
+        binding.layoutModoSeleccion.visibility = if (modoSeleccion) View.VISIBLE else View.GONE
 
         adapter = ClientesAdapter(
             ArrayList(),
@@ -89,9 +99,14 @@ class ClientesFragment : Fragment() {
             { clienteSeleccionado ->
                 ventasViewModel.setClienteSeleccionado(clienteSeleccionado)
 
+                val nombreCompleto = listOfNotNull(
+                    clienteSeleccionado.nombre?.trim(),
+                    clienteSeleccionado.apellido?.trim()
+                ).filter { it.isNotEmpty() }.joinToString(" ")
+
                 Toast.makeText(
                     requireContext(),
-                    clienteSeleccionado.nombre + " seleccionado",
+                    "$nombreCompleto seleccionado",
                     Toast.LENGTH_SHORT
                 ).show()
 
@@ -101,20 +116,24 @@ class ClientesFragment : Fragment() {
         )
         binding.listaClientes.adapter = adapter
 
-        vm.listaClientes.observe(viewLifecycleOwner) { clientes ->
-            adapter.setClientes(clientes)
-            actualizarEstadoVacio()
+        binding.fabNuevoCliente.setOnClickListener {
+            NavHostFragment.findNavController(this)
+                .navigate(R.id.action_nav_slideshow_to_crearClienteFragment)
         }
 
-        vm.cargando.observe(viewLifecycleOwner) { actualizarEstadoVacio() }
+        binding.listaClientes.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                if (dy > 0 && binding.fabNuevoCliente.isExtended) {
+                    binding.fabNuevoCliente.shrink()
+                } else if (dy < 0 && !binding.fabNuevoCliente.isExtended) {
+                    binding.fabNuevoCliente.extend()
+                }
 
-        vm.error.observe(viewLifecycleOwner) { mensaje ->
-            if (!mensaje.isNullOrEmpty()) {
-                Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show()
+                if (!recyclerView.canScrollVertically(1)) {
+                    vm.cargarMas()
+                }
             }
-        }
-
-        vm.cargarInicial()
+        })
 
         binding.searchViewClientes.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
@@ -132,30 +151,40 @@ class ClientesFragment : Fragment() {
                 return true
             }
         })
+    }
 
-        binding.btnNuevoCliente.setOnClickListener {
-            NavHostFragment.findNavController(this)
-                .navigate(R.id.action_nav_slideshow_to_crearClienteFragment)
+    private fun observarViewModel() {
+        vm.listaClientes.observe(viewLifecycleOwner) { clientes ->
+            adapter.setClientes(clientes)
+            actualizarEstadoVacio()
         }
 
-        binding.listaClientes.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                if (!recyclerView.canScrollVertically(1)) {
-                    vm.cargarMas()
-                }
-            }
-        })
+        vm.cargando.observe(viewLifecycleOwner) { cargando ->
+            val sinDatos = vm.listaClientes.value.isNullOrEmpty()
+            binding.progressBar.visibility = if (cargando && sinDatos) View.VISIBLE else View.GONE
+            binding.progressBarTop.visibility = if (cargando && !sinDatos) View.VISIBLE else View.GONE
+            actualizarEstadoVacio()
+        }
 
-        return binding.root
+        vm.total.observe(viewLifecycleOwner) { total ->
+            if (total != null && total > 0) {
+                binding.tvTotalClientes.text = getString(R.string.total_clientes, total)
+                binding.tvTotalClientes.visibility = View.VISIBLE
+            } else {
+                binding.tvTotalClientes.visibility = View.GONE
+            }
+        }
+
+        vm.error.observe(viewLifecycleOwner) { mensaje ->
+            if (!mensaje.isNullOrEmpty()) {
+                Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show()
+            }
+        }
     }
 
     private fun actualizarEstadoVacio() {
-        binding.emptyState.visibility =
-            if (vm.listaClientes.value.isNullOrEmpty() && vm.cargando.value != true) {
-                View.VISIBLE
-            } else {
-                View.GONE
-            }
+        val sinDatos = vm.listaClientes.value.isNullOrEmpty() && vm.cargando.value != true
+        binding.layoutEmptyState.visibility = if (sinDatos) View.VISIBLE else View.GONE
     }
 
     override fun onDestroyView() {

@@ -11,6 +11,7 @@ import com.example.qpiqueapp.R
 import com.example.qpiqueapp.modelo.venta.DetalleVenta
 import com.example.qpiqueapp.request.ApiClient
 import java.util.ArrayList
+import java.util.Locale
 
 class DetalleVentaAdapter : RecyclerView.Adapter<DetalleVentaAdapter.DetalleViewHolder>() {
 
@@ -18,11 +19,9 @@ class DetalleVentaAdapter : RecyclerView.Adapter<DetalleVentaAdapter.DetalleView
 
     fun setDetalles(nuevosDetalles: List<DetalleVenta>?) {
         detalles.clear()
-
         if (nuevosDetalles != null) {
             detalles.addAll(nuevosDetalles)
         }
-
         notifyDataSetChanged()
     }
 
@@ -35,11 +34,16 @@ class DetalleVentaAdapter : RecyclerView.Adapter<DetalleVentaAdapter.DetalleView
     override fun onBindViewHolder(holder: DetalleViewHolder, position: Int) {
         val d = detalles[position]
 
-        holder.tvNombre.text = d.productoNombre
-        holder.tvCantidadPrecio.text = "${d.cantidad} x \$${d.precioUnitario}"
+        holder.tvNombre.text = d.productoNombre ?: "-"
+        holder.tvCantidadPrecio.text = String.format(
+            Locale.US,
+            "%d × $ %.2f",
+            d.cantidad,
+            d.precioUnitario
+        )
 
         val subtotal = d.cantidad * d.precioUnitario
-        holder.tvSubtotal.text = "\$$subtotal"
+        holder.tvSubtotal.text = String.format(Locale.US, "$ %.2f", subtotal)
 
         Glide.with(holder.itemView)
             .load(ApiClient.urlImagen(d.imagenUrl))
@@ -50,8 +54,7 @@ class DetalleVentaAdapter : RecyclerView.Adapter<DetalleVentaAdapter.DetalleView
 
     override fun getItemCount(): Int = detalles.size
 
-    inner class DetalleViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-
+    class DetalleViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val imgProducto: ImageView = itemView.findViewById(R.id.imgProducto)
         val tvNombre: TextView = itemView.findViewById(R.id.tvProductoNombre)
         val tvCantidadPrecio: TextView = itemView.findViewById(R.id.tvCantidadPrecio)

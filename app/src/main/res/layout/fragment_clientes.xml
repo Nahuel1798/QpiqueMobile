@@ -11,6 +11,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
+        <!-- Encabezado con buscador y resumen -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -23,61 +24,158 @@
             android:paddingBottom="@dimen/space_12">
 
             <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Qpique.SearchCard"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/surface"
-                app:cardCornerRadius="@dimen/radius_field"
-                app:cardElevation="0dp"
-                app:strokeColor="@color/outline"
-                app:strokeWidth="1dp">
+                android:layout_height="wrap_content">
 
                 <androidx.appcompat.widget.SearchView
                     android:id="@+id/searchViewClientes"
+                    style="@style/Widget.Qpique.SearchView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingStart="@dimen/space_8"
                     android:paddingEnd="@dimen/space_8"
                     app:iconifiedByDefault="false"
-                    app:queryBackground="@null"
-                    app:queryHint="@string/buscar_cliente"
-                    app:searchHintIcon="@null" />
+                    app:queryHint="@string/buscar_cliente" />
             </com.google.android.material.card.MaterialCardView>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnNuevoCliente"
-                style="@style/Widget.Qpique.Button.Outlined"
+            <!-- Banner indicador de Modo Selección -->
+            <LinearLayout
+                android:id="@+id/layoutModoSeleccion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_12"
-                android:text="@string/nuevo_cliente"
-                app:icon="@drawable/ic_add" />
+                android:layout_marginTop="@dimen/space_8"
+                android:background="@drawable/bg_empty_circle"
+                android:backgroundTint="@color/primary_light"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/space_12"
+                android:paddingVertical="@dimen/space_8"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_person"
+                    app:tint="@color/primary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_8"
+                    android:text="@string/modo_seleccion_indicacion"
+                    android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+                    android:textColor="@color/primary"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Subtítulo de total de clientes -->
+            <TextView
+                android:id="@+id/tvTotalClientes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                android:textColor="@color/on_surface_variant"
+                android:visibility="gone"
+                tools:text="15 clientes registrados"
+                tools:visibility="visible" />
         </LinearLayout>
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/listaClientes"
+        <!-- Contenedor principal con lista, barra de progreso y estado vacío -->
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1"
-            android:clipToPadding="false"
-            android:paddingStart="@dimen/space_8"
-            android:paddingTop="@dimen/space_8"
-            android:paddingEnd="@dimen/space_8"
-            android:paddingBottom="@dimen/list_bottom_padding"
-            tools:listitem="@layout/item_clientes" />
+            android:layout_weight="1">
+
+            <ProgressBar
+                android:id="@+id/progressBarTop"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top"
+                android:elevation="4dp"
+                android:indeterminate="true"
+                android:indeterminateTint="@color/primary"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/listaClientes"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingStart="@dimen/space_8"
+                android:paddingTop="@dimen/space_8"
+                android:paddingEnd="@dimen/space_8"
+                android:paddingBottom="@dimen/list_bottom_padding"
+                tools:listitem="@layout/item_clientes" />
+
+            <!-- Estado vacío amigable -->
+            <LinearLayout
+                android:id="@+id/layoutEmptyState"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="@dimen/screen_padding"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <ImageView
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/bg_empty_circle"
+                    android:contentDescription="@null"
+                    android:padding="14dp"
+                    android:src="@drawable/ic_search"
+                    app:tint="@color/on_surface_variant" />
+
+                <TextView
+                    android:id="@+id/emptyState"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_12"
+                    android:text="@string/sin_resultados"
+                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                    android:textColor="@color/on_surface"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvEmptySubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:text="@string/sin_clientes_sub"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                    android:textColor="@color/on_surface_variant" />
+            </LinearLayout>
+
+            <!-- Indicador de carga inicial centrado -->
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:indeterminateTint="@color/primary"
+                android:visibility="gone"
+                tools:visibility="visible" />
+        </FrameLayout>
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/emptyState"
+    <!-- Botón flotante para crear nuevo cliente -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabNuevoCliente"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:drawablePadding="@dimen/space_12"
-        android:drawableTop="@drawable/ic_search"
-        android:drawableTint="@color/on_surface_variant"
-        android:gravity="center"
-        android:text="@string/sin_resultados"
-        android:textAppearance="?attr/textAppearanceBodyMedium"
-        android:textColor="@color/on_surface_variant"
-        android:visibility="gone"
-        tools:visibility="visible" />
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/fab_margin"
+        android:text="@string/nuevo_cliente"
+        android:textColor="@color/on_primary"
+        app:backgroundTint="@color/primary"
+        app:icon="@drawable/ic_add"
+        app:iconTint="@color/on_primary" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

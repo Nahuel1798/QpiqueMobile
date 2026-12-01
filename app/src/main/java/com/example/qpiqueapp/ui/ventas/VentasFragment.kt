@@ -15,8 +15,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.qpiqueapp.R
 import com.example.qpiqueapp.databinding.FragmentVentasBinding
 import com.example.qpiqueapp.modelo.venta.Ventas
+import java.text.SimpleDateFormat
 import java.util.ArrayList
 import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 
 class VentasFragment : Fragment() {
 
@@ -36,17 +39,16 @@ class VentasFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        // ViewModel del Fragment
         viewModel = ViewModelProvider(requireActivity())[VentasViewModel::class.java]
 
         setupRecycler()
         setupObservers()
         setupListeners()
+    }
 
-        // carga inicial
-        if (viewModel.ventas.value.isNullOrEmpty()) {
-            viewModel.cargarVentas()
-        }
+    override fun onResume() {
+        super.onResume()
+        viewModel.recargar()
     }
 
     private fun setupRecycler() {
@@ -100,13 +102,35 @@ class VentasFragment : Fragment() {
         }
 
         viewModel.cargandoLiveData.observe(viewLifecycleOwner) { cargando ->
-            binding.progressBar.visibility = if (cargando) View.VISIBLE else View.GONE
+            val sinDatos = viewModel.ventas.value.isNullOrEmpty()
+            binding.progressBar.visibility = if (cargando && sinDatos) View.VISIBLE else View.GONE
+            binding.progressBarTop.visibility = if (cargando && !sinDatos) View.VISIBLE else View.GONE
             actualizarEstadoVacio()
+        }
+
+        viewModel.totalVentas.observe(viewLifecycleOwner) { total ->
+            if (total != null && total > 0) {
+                binding.tvTotalVentas.text = getString(R.string.total_ventas, total)
+                binding.tvTotalVentas.visibility = View.VISIBLE
+            } else {
+                binding.tvTotalVentas.visibility = View.GONE
+            }
         }
 
         viewModel.error.observe(viewLifecycleOwner) { mensaje ->
             if (!mensaje.isNullOrEmpty()) {
                 Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show()
+            }
+        }
+
+        viewModel.filtroFecha.observe(viewLifecycleOwner) { fecha ->
+            if (fecha == null) {
+                binding.btnFiltrarFecha.text = getString(R.string.filtrar_fecha)
+                binding.btnLimpiarFiltroFecha.visibility = View.GONE
+            } else {
+                val fechaFormateada = formatearFechaCorta(fecha)
+                binding.btnFiltrarFecha.text = getString(R.string.fecha_filtro_formato, fechaFormateada)
+                binding.btnLimpiarFiltroFecha.visibility = View.VISIBLE
             }
         }
     }
@@ -123,6 +147,7 @@ class VentasFragment : Fragment() {
             override fun onQueryTextChange(text: String?): Boolean {
                 if (text.isNullOrEmpty()) {
                     viewModel.buscar(null)
+                    binding.rvVentas.scrollToPosition(0)
                 }
                 return true
             }
@@ -134,8 +159,9 @@ class VentasFragment : Fragment() {
             DatePickerDialog(
                 requireContext(),
                 { _, y, m, d ->
-                    val fecha = String.format("%04d-%02d-%02d", y, m + 1, d)
+                    val fecha = String.format(Locale.US, "%04d-%02d-%02d", y, m + 1, d)
                     viewModel.setFechaFiltro(fecha)
+                    binding.rvVentas.scrollToPosition(0)
                 },
                 c.get(Calendar.YEAR),
                 c.get(Calendar.MONTH),
@@ -143,9 +169,17 @@ class VentasFragment : Fragment() {
             ).show()
         }
 
-        viewModel.filtroFecha.observe(viewLifecycleOwner) { fecha ->
-            binding.btnLimpiarFiltroFecha.visibility =
-                if (fecha == null) View.GONE else View.VISIBLE
+        binding.btnFiltrarHoy.setOnClickListener {
+            val c = Calendar.getInstance()
+            val hoy = String.format(
+                Locale.US,
+                "%04d-%02d-%02d",
+                c.get(Calendar.YEAR),
+                c.get(Calendar.MONTH) + 1,
+                c.get(Calendar.DAY_OF_MONTH)
+            )
+            viewModel.setFechaFiltro(hoy)
+            binding.rvVentas.scrollToPosition(0)
         }
 
         binding.btnLimpiarFiltroFecha.setOnClickListener {
@@ -154,13 +188,20 @@ class VentasFragment : Fragment() {
         }
     }
 
+    private fun formatearFechaCorta(fechaIso: String): String {
+        return try {
+            val sdfEntrada = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+            val date: Date = sdfEntrada.parse(fechaIso) ?: return fechaIso
+            val sdfSalida = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+            sdfSalida.format(date)
+        } catch (_: Exception) {
+            fechaIso
+        }
+    }
+
     private fun actualizarEstadoVacio() {
-        binding.emptyState.visibility =
-            if (viewModel.ventas.value.isNullOrEmpty() && viewModel.isLoading().not()) {
-                View.VISIBLE
-            } else {
-                View.GONE
-            }
+        val sinDatos = viewModel.ventas.value.isNullOrEmpty() && !viewModel.isLoading()
+        binding.layoutEmptyState.visibility = if (sinDatos) View.VISIBLE else View.GONE
     }
 
     override fun onDestroyView() {

@@ -11,7 +11,6 @@ import com.bumptech.glide.Glide
 import com.example.qpiqueapp.R
 import com.example.qpiqueapp.modelo.productos.Productos
 import com.example.qpiqueapp.request.ApiClient
-import com.google.android.material.button.MaterialButton
 
 class CarritoAdapter(
     productos: List<Productos>?,
@@ -41,10 +40,16 @@ class CarritoAdapter(
         val pro = lista!![position]
 
         holder.nombre.text = pro.nombre
+        holder.precioUnitario.text =
+            holder.itemView.context.getString(R.string.formato_precio_unitario, pro.precio)
         holder.cantidad.text =
             holder.itemView.context.getString(R.string.formato_cantidad, pro.cantidad)
         holder.stock.text =
             holder.itemView.context.getString(R.string.formato_stock, pro.stock)
+
+        val subtotal = pro.precio * pro.cantidad
+        holder.subtotal.text =
+            holder.itemView.context.getString(R.string.formato_importe, subtotal)
 
         val url = ApiClient.urlImagen(pro.imagenUrl)
 
@@ -55,8 +60,12 @@ class CarritoAdapter(
             .into(holder.imagen)
 
         if (listener != null) {
+            holder.btnEliminar.visibility = View.VISIBLE
             holder.btnEliminar.setOnClickListener { listener.onEliminar(pro) }
 
+            holder.btnSumar.visibility = View.VISIBLE
+            holder.btnSumar.isEnabled = pro.cantidad < pro.stock
+            holder.btnSumar.alpha = if (pro.cantidad < pro.stock) 1.0f else 0.35f
             holder.btnSumar.setOnClickListener {
                 val pos = holder.adapterPosition
                 if (pos != RecyclerView.NO_POSITION) {
@@ -69,6 +78,9 @@ class CarritoAdapter(
                 }
             }
 
+            holder.btnRestar.visibility = View.VISIBLE
+            holder.btnRestar.isEnabled = pro.cantidad > 1
+            holder.btnRestar.alpha = if (pro.cantidad > 1) 1.0f else 0.35f
             holder.btnRestar.setOnClickListener {
                 val pos = holder.adapterPosition
                 if (pos != RecyclerView.NO_POSITION) {
@@ -85,24 +97,19 @@ class CarritoAdapter(
             holder.btnSumar.visibility = View.GONE
             holder.btnRestar.visibility = View.GONE
         }
-
-        holder.btnRestar.isEnabled = pro.cantidad > 1
-
-        val subtotal = pro.precio * pro.cantidad
-        holder.precio.text =
-            holder.itemView.context.getString(R.string.formato_importe, subtotal)
     }
 
     override fun getItemCount(): Int = lista?.size ?: 0
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val nombre: TextView = itemView.findViewById(R.id.tvNombreProducto)
-        val precio: TextView = itemView.findViewById(R.id.tvPrecioUnitario)
+        val precioUnitario: TextView = itemView.findViewById(R.id.tvPrecioUnitario)
+        val subtotal: TextView = itemView.findViewById(R.id.tvSubtotalItem)
         val cantidad: TextView = itemView.findViewById(R.id.tvCantidad)
         val stock: TextView = itemView.findViewById(R.id.tvStock)
         val btnSumar: ImageButton = itemView.findViewById(R.id.btnSumar)
         val btnRestar: ImageButton = itemView.findViewById(R.id.btnRestar)
-        val btnEliminar: MaterialButton = itemView.findViewById(R.id.btnEliminarItem)
+        val btnEliminar: View = itemView.findViewById(R.id.btnEliminarItem)
         val imagen: ImageView = itemView.findViewById(R.id.imgProducto)
     }
 }

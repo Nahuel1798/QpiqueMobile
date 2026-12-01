@@ -11,6 +11,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
+        <!-- Encabezado con buscador y filtros -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -23,26 +24,22 @@
             android:paddingBottom="@dimen/space_12">
 
             <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.Qpique.SearchCard"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/surface"
-                app:cardCornerRadius="@dimen/radius_field"
-                app:cardElevation="0dp"
-                app:strokeColor="@color/outline"
-                app:strokeWidth="1dp">
+                android:layout_height="wrap_content">
 
                 <androidx.appcompat.widget.SearchView
                     android:id="@+id/searchViewVentas"
+                    style="@style/Widget.Qpique.SearchView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingStart="@dimen/space_8"
                     android:paddingEnd="@dimen/space_8"
                     app:iconifiedByDefault="false"
-                    app:queryBackground="@null"
-                    app:queryHint="@string/buscar_venta"
-                    app:searchHintIcon="@null" />
+                    app:queryHint="@string/buscar_venta" />
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Fila de filtros por fecha y botón rápido "Hoy" -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -59,6 +56,14 @@
                     android:text="@string/filtrar_fecha"
                     app:icon="@drawable/ic_calendar" />
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFiltrarHoy"
+                    style="@style/Widget.Qpique.Button.Outlined"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_8"
+                    android:text="@string/inicio_hoy" />
+
                 <ImageButton
                     android:id="@+id/btnLimpiarFiltroFecha"
                     android:layout_width="48dp"
@@ -71,39 +76,91 @@
                     app:tint="@color/error"
                     tools:visibility="visible" />
             </LinearLayout>
+
+            <!-- Total de ventas -->
+            <TextView
+                android:id="@+id/tvTotalVentas"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                android:textColor="@color/on_surface_variant"
+                android:visibility="gone"
+                tools:text="15 ventas registradas"
+                tools:visibility="visible" />
         </LinearLayout>
 
+        <!-- Contenedor con lista, estado vacío y barras de progreso -->
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1">
+
+            <ProgressBar
+                android:id="@+id/progressBarTop"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top"
+                android:elevation="4dp"
+                android:indeterminate="true"
+                android:indeterminateTint="@color/primary"
+                android:visibility="gone"
+                tools:visibility="visible" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvVentas"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:paddingStart="@dimen/screen_padding"
+                android:paddingStart="@dimen/space_8"
                 android:paddingTop="@dimen/space_8"
-                android:paddingEnd="@dimen/screen_padding"
+                android:paddingEnd="@dimen/space_8"
                 android:paddingBottom="@dimen/list_bottom_padding"
                 tools:listitem="@layout/item_ventas" />
 
-            <TextView
-                android:id="@+id/emptyState"
+            <!-- Estado vacío amigable -->
+            <LinearLayout
+                android:id="@+id/layoutEmptyState"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:drawablePadding="@dimen/space_12"
-                android:drawableTop="@drawable/ic_search"
-                android:drawableTint="@color/on_surface_variant"
                 android:gravity="center"
-                android:text="@string/sin_resultados"
-                android:textAppearance="?attr/textAppearanceBodyMedium"
-                android:textColor="@color/on_surface_variant"
+                android:orientation="vertical"
+                android:padding="@dimen/screen_padding"
                 android:visibility="gone"
-                tools:visibility="visible" />
+                tools:visibility="visible">
 
+                <ImageView
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/bg_empty_circle"
+                    android:contentDescription="@null"
+                    android:padding="14dp"
+                    android:src="@drawable/ic_search"
+                    app:tint="@color/on_surface_variant" />
+
+                <TextView
+                    android:id="@+id/emptyState"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_12"
+                    android:text="@string/sin_resultados"
+                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                    android:textColor="@color/on_surface"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvEmptySubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:text="@string/inicio_sin_ventas"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                    android:textColor="@color/on_surface_variant" />
+            </LinearLayout>
+
+            <!-- Barra de carga central -->
             <ProgressBar
                 android:id="@+id/progressBar"
                 android:layout_width="wrap_content"

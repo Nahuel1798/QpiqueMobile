@@ -2,17 +2,12 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardVenta"
+    style="@style/Widget.Qpique.ListCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginStart="@dimen/space_8"
-    android:layout_marginTop="@dimen/space_4"
-    android:layout_marginEnd="@dimen/space_8"
-    android:layout_marginBottom="@dimen/space_4"
-    app:cardBackgroundColor="@color/surface"
-    app:cardCornerRadius="@dimen/radius_card"
-    app:cardElevation="1dp"
-    app:strokeColor="@color/divider"
-    app:strokeWidth="1dp">
+    android:layout_marginHorizontal="@dimen/screen_padding"
+    android:layout_marginVertical="@dimen/space_4">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -20,60 +15,84 @@
         android:orientation="vertical"
         android:padding="@dimen/space_16">
 
+        <!-- Fila superior: Icono de Venta, ID, Fecha y Total -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/tvVentaId"
+            <FrameLayout
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_empty_circle">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_ventas"
+                    app:tint="@color/primary" />
+            </FrameLayout>
+
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_12"
                 android:layout_weight="1"
-                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                android:textColor="@color/on_surface"
-                android:textStyle="bold"
-                tools:text="Venta #12" />
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvVentaId"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                    android:textColor="@color/on_surface"
+                    android:textStyle="bold"
+                    tools:text="Venta #12" />
+
+                <TextView
+                    android:id="@+id/tvVentaFecha"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                    android:textColor="@color/on_surface_variant"
+                    tools:text="28/01/2026 · 18:45" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvVentaTotal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
                 android:textColor="@color/primary"
                 android:textStyle="bold"
-                tools:text="$ 12.500" />
+                tools:text="$ 12.500,00" />
         </LinearLayout>
-
-        <TextView
-            android:id="@+id/tvVentaFecha"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_4"
-            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-            android:textColor="@color/on_surface_variant"
-            tools:text="28/01/2026 - 18:45" />
 
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginTop="@dimen/space_12"
+            android:layout_marginBottom="@dimen/space_8"
             android:background="@color/divider" />
 
+        <!-- Info de Vendedor y Cliente -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_12"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingVertical="2dp">
 
             <ImageView
-                android:layout_width="18dp"
-                android:layout_height="18dp"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_person"
-                app:tint="@color/primary" />
+                app:tint="@color/on_surface_variant" />
 
             <TextView
                 android:id="@+id/tvUsuarioNombre"
@@ -81,21 +100,24 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/space_8"
                 android:layout_weight="1"
-                android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
                 android:textColor="@color/on_surface"
-                tools:text="Vendido por: Nombre Usuario" />
+                tools:text="Vendido por: Juan" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_8"
+            android:layout_marginTop="@dimen/space_4"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingVertical="2dp">
 
             <ImageView
-                android:layout_width="18dp"
-                android:layout_height="18dp"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_client"
                 app:tint="@color/secondary" />
@@ -106,29 +128,96 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/space_8"
                 android:layout_weight="1"
-                android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
                 android:textColor="@color/on_surface_variant"
-                tools:text="Cliente: Nombre Cliente" />
+                tools:text="Cliente: Pedro Gómez" />
         </LinearLayout>
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingVertical="2dp">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_payments"
+                app:tint="@color/primary" />
+
+            <TextView
+                android:id="@+id/tvMetodoPago"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_8"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                android:textColor="@color/on_surface_variant"
+                tools:text="Pago: Efectivo" />
+        </LinearLayout>
+
+        <!-- Fila para expandir / contraer detalles de productos -->
+        <LinearLayout
+            android:id="@+id/btnToggleDetalle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingVertical="@dimen/space_4">
+
+            <TextView
+                android:id="@+id/tvCantidadProductos"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+                android:textColor="@color/primary"
+                android:textStyle="bold"
+                tools:text="3 productos en esta venta" />
+
+            <ImageView
+                android:id="@+id/imgExpand"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_expand_more"
+                app:tint="@color/primary" />
+        </LinearLayout>
+
+        <!-- Lista desplegable de detalles -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvDetalleVenta"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_8"
             android:nestedScrollingEnabled="false"
-            tools:listitem="@layout/item_detalleventa" />
+            android:visibility="gone"
+            tools:listitem="@layout/item_detalleventa"
+            tools:visibility="visible" />
 
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginTop="@dimen/space_12"
+            android:layout_marginBottom="@dimen/space_8"
             android:background="@color/divider" />
 
+        <!-- Botones de Acción: Editar y Eliminar -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_8"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <com.google.android.material.button.MaterialButton
@@ -137,8 +226,8 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="@string/ver_detalle"
-                app:icon="@drawable/ic_expand_more" />
+                android:text="@string/editar"
+                app:icon="@drawable/ic_edit" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnBorrarVenta"

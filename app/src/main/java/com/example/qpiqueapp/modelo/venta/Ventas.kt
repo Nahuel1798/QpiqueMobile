@@ -9,5 +9,6 @@ data class Ventas(
     var clienteNombre: String? = null,
     var usuarioNombre: String? = null,
     var total: Double = 0.0,
+    var metodoPago: String? = null,
     @field:SerializedName("detalles") var detalleVentas: List<DetalleVenta> = emptyList()
 ) : Serializable

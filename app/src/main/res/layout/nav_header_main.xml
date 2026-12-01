@@ -34,6 +34,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/nav_header_subtitle"
-        android:textColor="#D6E4FF"
+        android:textColor="@color/on_primary_muted"
         android:textSize="12sp" />
 </LinearLayout>

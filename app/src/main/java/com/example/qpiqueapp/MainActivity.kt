@@ -1,59 +1,52 @@
 package com.example.qpiqueapp
 
 import android.os.Bundle
-import android.view.Menu
-import android.view.MenuItem
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.drawerlayout.widget.DrawerLayout
+import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavController
 import androidx.navigation.NavOptions
-import androidx.navigation.Navigation
 import androidx.navigation.fragment.NavHostFragment
-import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.NavigationUI
 import com.example.qpiqueapp.databinding.ActivityMainBinding
 import com.example.qpiqueapp.request.ApiClient
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.example.qpiqueapp.ui.productos.CarritoViewModel
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.navigation.NavigationView
+import java.util.Calendar
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var mAppBarConfiguration: AppBarConfiguration
+    private lateinit var binding: ActivityMainBinding
+    private lateinit var navController: NavController
+
+    private var esAdmin = false
+    private var alertasStock = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         ApiClient.configurarBaseUrl(this)
 
-        val binding = ActivityMainBinding.inflate(layoutInflater)
+        binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        setSupportActionBar(binding.appBarMain.toolbar)
-        // Inicializamos el NavController
         val navHostFragment = supportFragmentManager
             .findFragmentById(R.id.nav_host_fragment_content_main) as? NavHostFragment
             ?: return
-        val navController = navHostFragment.navController
+        navController = navHostFragment.navController
 
         // Recuperamos el rol desde SharedPreferences
         val rol = ApiClient.leerRol(this)
-        val esAdmin = rol.contains("Administrador", ignoreCase = true)
+        esAdmin = rol.contains("Administrador", ignoreCase = true)
         val sinRol = rol.equals("SIN_ROL", ignoreCase = true) || rol.equals("Sin rol", ignoreCase = true)
 
-        // El menú puede vivir en el Drawer (>=600dp) o en el contenido fijo (>=1240dp).
+        // El menú lateral puede vivir en el Drawer (>=600dp) o en el contenido fijo (>=1240dp).
         val navigationView: NavigationView? = findViewById(R.id.nav_view)
-        val drawerLayout: DrawerLayout? = findViewById(R.id.drawer_layout)
 
-        val configuracion = AppBarConfiguration.Builder(
-            R.id.nav_transform, R.id.nav_reflow, R.id.nav_slideshow,
-            R.id.nav_settings, R.id.perfilFragment, R.id.usuariosFragment2
-        )
-        if (drawerLayout != null) configuracion.setOpenableLayout(drawerLayout)
-        mAppBarConfiguration = configuracion.build()
-
-        NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration)
+        configurarHeader()
+        configurarCarrito()
 
         // Ocultamos las opciones de administrador en cualquier variante del menú.
         listOf(
@@ -63,21 +56,29 @@ class MainActivity : AppCompatActivity() {
             if (!esAdmin && menu != null) {
                 menu.findItem(R.id.nav_settings)?.isVisible = false
                 menu.findItem(R.id.usuariosFragment2)?.isVisible = false
+                menu.findItem(R.id.nav_gestion)?.isVisible = false
             }
         }
 
         navigationView?.let { NavigationUI.setupWithNavController(it, navController) }
-        binding.appBarMain.contentMain.bottomNavView?.let {
-            NavigationUI.setupWithNavController(it, navController)
+        binding.appBarMain.contentMain.bottomNavView?.let { bottomNav ->
+            NavigationUI.setupWithNavController(bottomNav, navController)
+            bottomNav.setOnItemSelectedListener { item ->
+                if (item.itemId == R.id.nav_gestion) {
+                    mostrarMenuGestion()
+                    false
+                } else {
+                    NavigationUI.onNavDestinationSelected(item, navController)
+                }
+            }
         }
 
         // La navegación inferior solo se muestra en las pantallas principales.
         val pantallasPrincipales = setOf(
-            R.id.nav_transform, R.id.nav_reflow, R.id.nav_slideshow,
-            R.id.nav_settings, R.id.usuariosFragment2, R.id.perfilFragment
+            R.id.nav_inicio, R.id.nav_transform, R.id.nav_reflow,
+            R.id.nav_slideshow, R.id.perfilFragment
         )
 
-        // Listener para bloquear navegación directa a fragmentos prohibidos
         navController.addOnDestinationChangedListener { _, destination, _ ->
             binding.appBarMain.contentMain.bottomNavView?.visibility =
                 if (destination.id in pantallasPrincipales) View.VISIBLE else View.GONE
@@ -96,36 +97,99 @@ class MainActivity : AppCompatActivity() {
                 val destId = destination.id
                 if (destId == R.id.nav_settings || destId == R.id.usuariosFragment2) {
                     Toast.makeText(this, R.string.sin_permisos, Toast.LENGTH_SHORT).show()
-                    navController.navigate(R.id.nav_transform)
+                    irAInicio()
                 }
             }
         }
     }
 
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        val result = super.onCreateOptionsMenu(menu)
-        val navView = findViewById<NavigationView>(R.id.nav_view)
-        if (navView == null) {
-            menuInflater.inflate(R.menu.overflow, menu)
+    private fun configurarHeader() {
+        val header = binding.appBarMain.appHeader
+        header.tvHeaderTurno.text = subtituloHeader()
+
+        header.btnHeaderNotificaciones.setOnClickListener {
+            if (alertasStock > 0) {
+                navegarDestino(R.id.reponerInventarioFragment)
+            } else {
+                irAInicio()
+                Toast.makeText(this, R.string.inicio_sin_alertas, Toast.LENGTH_SHORT).show()
+            }
         }
-        return result
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        val navController: NavController =
-            Navigation.findNavController(this, R.id.nav_host_fragment_content_main)
-        when (item.itemId) {
-            R.id.nav_settings -> navController.navigate(R.id.nav_settings)
-            R.id.menu_usuario -> navController.navigate(R.id.perfilFragment)
-            else -> return super.onOptionsItemSelected(item)
+    private fun configurarCarrito() {
+        val carritoVM = ViewModelProvider(this)[CarritoViewModel::class.java]
+        val header = binding.appBarMain.appHeader
+
+        header.btnHeaderCarrito.setOnClickListener {
+            navegarDestino(R.id.carritoFragment)
         }
-        return true
+
+        carritoVM.carrito.observe(this) {
+            val cantidad = carritoVM.getCantidadItems()
+            header.tvHeaderCarritoBadge.visibility =
+                if (cantidad > 0) View.VISIBLE else View.GONE
+            header.tvHeaderCarritoBadge.text =
+                if (cantidad > 99) "99+" else cantidad.toString()
+        }
     }
 
-    override fun onSupportNavigateUp(): Boolean {
-        val navController: NavController =
-            Navigation.findNavController(this, R.id.nav_host_fragment_content_main)
-        return NavigationUI.navigateUp(navController, mAppBarConfiguration) ||
-            super.onSupportNavigateUp()
+    private fun subtituloHeader(): String {
+        val area = getString(
+            if (esAdmin) R.string.header_area_admin else R.string.header_area_mostrador
+        )
+        val hora = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        val turno = getString(
+            if (hora < 14) R.string.header_turno_manana else R.string.header_turno_tarde
+        )
+        return "$area · $turno"
+    }
+
+    private fun mostrarMenuGestion() {
+        val opciones = arrayOf(
+            getString(R.string.menu_settings),
+            getString(R.string.menu_usuarios)
+        )
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.menu_gestion)
+            .setItems(opciones) { _, posicion ->
+                val destino = if (posicion == 0) {
+                    R.id.nav_settings
+                } else {
+                    R.id.usuariosFragment2
+                }
+                navegarDestino(destino)
+            }
+            .show()
+    }
+
+    private fun navegarDestino(destino: Int) {
+        navController.navigate(
+            destino,
+            null,
+            NavOptions.Builder()
+                .setLaunchSingleTop(true)
+                .build()
+        )
+    }
+
+    private fun irAInicio() {
+        if (navController.currentDestination?.id == R.id.nav_inicio) return
+        navController.navigate(
+            R.id.nav_inicio,
+            null,
+            NavOptions.Builder()
+                .setLaunchSingleTop(true)
+                .setPopUpTo(R.id.nav_inicio, false)
+                .build()
+        )
+    }
+
+    /** El inicio informa cuántos productos tienen stock bajo para el punto del header. */
+    fun actualizarAlertasStock(cantidad: Int) {
+        alertasStock = cantidad
+        binding.appBarMain.appHeader.dotNotificaciones.visibility =
+            if (cantidad > 0) View.VISIBLE else View.GONE
     }
 }

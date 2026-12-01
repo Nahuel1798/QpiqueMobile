@@ -6,6 +6,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
 import com.example.qpiqueapp.modelo.productos.Productos
 import com.example.qpiqueapp.modelo.venta.DetalleVenta
+import com.example.qpiqueapp.modelo.venta.MetodoPago
 import com.example.qpiqueapp.modelo.venta.VentaActualizada
 import com.example.qpiqueapp.modelo.venta.VentaResponse
 import com.example.qpiqueapp.request.ApiClient
@@ -73,7 +74,7 @@ class EditarVentaViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     // Guardar venta
-    fun editarVenta(ventaId: Int) {
+    fun editarVenta(ventaId: Int, metodoPago: String = MetodoPago.EFECTIVO) {
         val lista = detalles.value
 
         if (lista == null || lista.isEmpty()) {
@@ -84,6 +85,7 @@ class EditarVentaViewModel(application: Application) : AndroidViewModel(applicat
         loading.value = true
 
         val dto = VentaActualizada().apply {
+            this.metodoPago = MetodoPago.normalizar(metodoPago)
             detalles = lista
         }
 
