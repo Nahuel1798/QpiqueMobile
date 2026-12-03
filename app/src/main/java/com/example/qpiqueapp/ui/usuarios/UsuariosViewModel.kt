@@ -31,12 +31,9 @@ class UsuariosViewModel(application: Application) : AndroidViewModel(application
     private val pageSize = 6
     private var ultimaPagina = false
     private var search = ""
-    private var inicialCargado = false
 
-    // Inicial
-    fun cargarInicial() {
-        if (inicialCargado) return
-        inicialCargado = true
+    // Inicial / recarga (también al volver de editar o eliminar)
+    fun recargar() {
         resetear()
         cargarUsuarios()
     }

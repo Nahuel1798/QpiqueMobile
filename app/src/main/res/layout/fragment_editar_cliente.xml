@@ -37,12 +37,21 @@
                 android:orientation="vertical"
                 android:padding="@dimen/space_16">
 
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_4"
+                    android:text="@string/form_datos_principales"
+                    android:textAppearance="@style/TextAppearance.Qpique.SectionLabel" />
+
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilNombre"
                     style="@style/Widget.Qpique.TextInputLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_12"
                     android:hint="@string/nombre"
+                    app:endIconMode="clear_text"
                     app:startIconDrawable="@drawable/ic_person"
                     app:startIconTint="@color/primary">
 
@@ -62,6 +71,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_12"
                     android:hint="@string/apellido"
+                    app:endIconMode="clear_text"
                     app:startIconDrawable="@drawable/ic_person"
                     app:startIconTint="@color/primary">
 
@@ -81,6 +91,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_12"
                     android:hint="@string/telefono"
+                    app:endIconMode="clear_text"
                     app:startIconDrawable="@drawable/ic_phone"
                     app:startIconTint="@color/primary">
 

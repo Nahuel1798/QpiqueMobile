@@ -54,8 +54,7 @@ class EditarUsuarioViewModel(application: Application) : AndroidViewModel(applic
                             p.nombre ?: "",
                             p.apellido ?: "",
                             p.email ?: "",
-                            rol,
-                            null
+                            rol
                         )
                     } else {
                         _mensaje.value = "Error al cargar usuario"
@@ -84,8 +83,7 @@ class EditarUsuarioViewModel(application: Application) : AndroidViewModel(applic
         usuarioActual.nombre = nombre
         usuarioActual.apellido = apellido
         usuarioActual.email = email
-        usuarioActual.roles = rol
-        usuarioActual.avatar = null
+        usuarioActual.nuevoRol = rol
 
         _loading.value = true
 

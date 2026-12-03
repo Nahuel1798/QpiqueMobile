@@ -67,6 +67,11 @@ class EditarCategoriaFragment : Fragment() {
             }
         }
 
+        vm.loading.observe(viewLifecycleOwner) { loading ->
+            binding.progressBar.visibility = if (loading == true) View.VISIBLE else View.GONE
+            binding.btnGuardar.isEnabled = loading != true
+        }
+
         vm.mensaje.observe(viewLifecycleOwner) { msg ->
             if (msg != null) {
                 Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
@@ -82,6 +87,7 @@ class EditarCategoriaFragment : Fragment() {
         }
 
         binding.btnCambiarImagen.setOnClickListener { abrirGaleria() }
+        binding.flImagenContainer.setOnClickListener { abrirGaleria() }
 
         binding.btnGuardar.setOnClickListener {
             val nombre = binding.etNombre.text.toString().trim()

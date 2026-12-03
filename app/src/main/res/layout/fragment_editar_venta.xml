@@ -26,6 +26,7 @@
             android:text="@string/form_editar_venta_sub"
             android:textAppearance="@style/TextAppearance.Qpique.FormSubtitle" />
 
+        <!-- Tarjeta de Detalle de Productos -->
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.Qpique.FormCard"
             android:layout_width="match_parent"
@@ -59,6 +60,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Tarjeta de Método de Pago -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardMetodoPago"
             style="@style/Widget.Qpique.FormCard"
@@ -125,14 +127,36 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <TextView
-            android:id="@+id/txtTotal"
+        <!-- Resumen de Total -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Qpique.SummaryCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_16"
-            android:gravity="end"
-            android:textAppearance="@style/TextAppearance.Qpique.Amount"
-            tools:text="Total: $0" />
+            android:layout_marginTop="@dimen/space_12">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/space_16">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/total"
+                    android:textAppearance="@style/TextAppearance.Qpique.SectionLabel" />
+
+                <TextView
+                    android:id="@+id/txtTotal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Qpique.MetricValue"
+                    android:textColor="@color/primary"
+                    tools:text="$0.00" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGuardarVenta"
@@ -143,10 +167,10 @@
             android:text="@string/guardar_cambios" />
     </LinearLayout>
 
-    <ProgressBar
+    <com.google.android.material.progressindicator.CircularProgressIndicator
         android:id="@+id/progressBar"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:visibility="gone" />
 </FrameLayout>

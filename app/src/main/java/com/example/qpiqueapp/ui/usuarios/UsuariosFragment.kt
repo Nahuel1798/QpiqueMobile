@@ -35,9 +35,13 @@ class UsuariosFragment : Fragment() {
         configurarBusqueda()
         observarViewModel()
 
-        vm.cargarInicial()
-
         return binding.root
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Refresca al volver de editar/eliminar un usuario.
+        vm.recargar()
     }
 
     private fun configurarRecycler() {

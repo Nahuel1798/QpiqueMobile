@@ -114,6 +114,7 @@ class EditarProductoFragment : Fragment() {
         }
 
         vm.loading.observe(viewLifecycleOwner) { l ->
+            binding.progress.visibility = if (l == true) View.VISIBLE else View.GONE
             binding.btnGuardar.isEnabled = l != true
         }
 
@@ -132,11 +133,14 @@ class EditarProductoFragment : Fragment() {
         }
 
         // Botones
-        binding.btnCambiarImagen.setOnClickListener {
+        val abrirSelectorImagen = View.OnClickListener {
             val intent = Intent(Intent.ACTION_PICK)
             intent.type = "image/*"
             selectImageLauncher.launch(intent)
         }
+
+        binding.btnCambiarImagen.setOnClickListener(abrirSelectorImagen)
+        binding.flImagenContainer.setOnClickListener(abrirSelectorImagen)
 
         binding.btnGuardar.setOnClickListener {
             val nombre = binding.etNombre.text.toString().trim()

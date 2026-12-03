@@ -26,6 +26,7 @@
             android:text="@string/form_editar_categoria_sub"
             android:textAppearance="@style/TextAppearance.Qpique.FormSubtitle" />
 
+        <!-- Tarjeta de Información General -->
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.Qpique.FormCard"
             android:layout_width="match_parent"
@@ -38,12 +39,21 @@
                 android:orientation="vertical"
                 android:padding="@dimen/space_16">
 
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/space_4"
+                    android:text="@string/form_datos_principales"
+                    android:textAppearance="@style/TextAppearance.Qpique.SectionLabel" />
+
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilNombre"
                     style="@style/Widget.Qpique.TextInputLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_12"
                     android:hint="@string/nombre_categoria"
+                    app:endIconMode="clear_text"
                     app:startIconDrawable="@drawable/ic_categoria"
                     app:startIconTint="@color/primary">
 
@@ -55,35 +65,70 @@
                         android:inputType="textCapWords"
                         android:maxLines="1" />
                 </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Tarjeta de Imagen -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Qpique.FormCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="@dimen/space_16">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_24"
+                    android:layout_marginBottom="@dimen/space_12"
                     android:text="@string/form_imagen"
                     android:textAppearance="@style/TextAppearance.Qpique.SectionLabel" />
 
-                <ImageView
-                    android:id="@+id/ivImagenActual"
+                <FrameLayout
+                    android:id="@+id/flImagenContainer"
                     android:layout_width="120dp"
                     android:layout_height="120dp"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="@dimen/space_12"
-                    android:background="@drawable/bg_avatar_ring"
-                    android:contentDescription="@string/portada_producto"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/ic_categoria"
-                    tools:src="@tools:sample/avatars" />
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackgroundBorderless">
+
+                    <ImageView
+                        android:id="@+id/ivImagenActual"
+                        android:layout_width="112dp"
+                        android:layout_height="112dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_avatar_ring"
+                        android:contentDescription="@string/portada_producto"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/ic_categoria"
+                        tools:src="@tools:sample/avatars" />
+
+                    <ImageView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_gravity="bottom|end"
+                        android:layout_marginEnd="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="@drawable/bg_avatar_edit_badge"
+                        android:contentDescription="@null"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_camera_black_24dp"
+                        app:tint="@color/white" />
+                </FrameLayout>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnCambiarImagen"
                     style="@style/Widget.Qpique.Button.Tonal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
                     android:layout_marginTop="@dimen/space_12"
                     android:text="@string/cambiar_imagen"
-                    app:icon="@drawable/ic_gallery_black_24dp" />
+                    app:icon="@drawable/ic_camera_black_24dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -94,5 +139,13 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_24"
             android:text="@string/guardar_cambios" />
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/space_12"
+            android:visibility="gone" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/src/main/res/drawable/qpiquelogo.jpg" width="170" alt="Qpique Mobile" />
+  <img src="app/src/main/res/drawable-nodpi/qpiquelogo1_logo.png" width="170" alt="Qpique Mobile" />
 </p>
 
 <h1 align="center">Qpique Mobile</h1>
@@ -253,7 +253,7 @@ Authorization: Bearer <token>
 | Categorías | `GET /api/CategoriasApi`, `POST /api/CategoriasApi`, `PUT /api/CategoriasApi/{id}`, `DELETE /api/CategoriasApi/{id}` |
 | Clientes | `GET /api/ClientesApi/Paginado`, `POST /api/ClientesApi`, `PUT /api/ClientesApi/{id}`, `DELETE /api/ClientesApi/{id}` |
 | Ventas | `GET /api/VentasApi/Filtradas`, `POST /api/VentasApi`, `PUT /api/VentasApi/{id}`, `DELETE /api/VentasApi/{id}` |
-| Usuarios | `GET /api/users`, `GET /api/users/{id}`, `PUT /api/users/{id}`, `DELETE /api/users/{id}` |
+| Usuarios | `GET /api/RolesApi/Usuarios`, `GET /api/RolesApi/{id}`, `PUT /api/RolesApi/{id}`, `DELETE /api/RolesApi/{id}` |
 
 ## Notas técnicas
 

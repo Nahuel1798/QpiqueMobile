@@ -81,6 +81,7 @@ class EditarFragment : Fragment() {
         }
 
         vm.loading.observe(viewLifecycleOwner) { cargando ->
+            binding.progressBar.visibility = if (cargando == true) View.VISIBLE else View.GONE
             binding.btnGuardar.isEnabled = cargando != true
         }
 
@@ -93,12 +94,15 @@ class EditarFragment : Fragment() {
     }
 
     private fun configurarBotones() {
-        binding.btnCambiarImagen.setOnClickListener {
+        val abrirSelectorImagen = View.OnClickListener {
             val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
             intent.addCategory(Intent.CATEGORY_OPENABLE)
             intent.type = "image/*"
             selectImageLauncher.launch(intent)
         }
+
+        binding.btnCambiarImagen.setOnClickListener(abrirSelectorImagen)
+        binding.flAvatarContainer.setOnClickListener(abrirSelectorImagen)
 
         binding.btnGuardar.setOnClickListener {
             val nombre = binding.etNombre.text.toString().trim()

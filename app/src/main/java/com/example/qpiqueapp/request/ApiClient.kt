@@ -37,7 +37,7 @@ import retrofit2.http.Query
 
 object ApiClient {
     // IP de la PC que corre el backend (dispositivo físico en la misma Wi-Fi).
-    const val DEFAULT_BASE_URL = "http://192.168.1.40:5210/"
+    const val DEFAULT_BASE_URL = "http://192.168.100.125:5210/"
 
     // En el emulador, 10.0.2.2 apunta al localhost de la PC.
     const val EMULATOR_BASE_URL = "http://10.0.2.2:5210/"
@@ -247,24 +247,24 @@ object ApiClient {
             @Part imagen: MultipartBody.Part?
         ): Call<Categorias>
 
-        // Traer Usuario
-        @GET("api/users")
+        // Traer Usuarios (paginado)
+        @GET("api/RolesApi/Usuarios")
         fun getUsuario(
             @Header("Authorization") token: String?,
             @Query("page") page: Int,
             @Query("pageSize") pageSize: Int,
-            @Query("search") search: String?
+            @Query("searchString") search: String?
         ): Call<UsuariosResponse>
 
         // Por id
-        @GET("api/users/{id}")
+        @GET("api/RolesApi/{id}")
         fun getUsuarioPorId(
             @Header("Authorization") token: String?,
             @Path("id") id: String
         ): Call<PerfilDto>
 
         // Editar Usuario
-        @PUT("api/users/{id}")
+        @PUT("api/RolesApi/{id}")
         fun editarUsuario(
             @Header("Authorization") token: String?,
             @Path("id") id: String,
@@ -272,7 +272,7 @@ object ApiClient {
         ): Call<ResponseBody>
 
         // Eliminar Usuario
-        @DELETE("api/users/{id}")
+        @DELETE("api/RolesApi/{id}")
         fun eliminarUsuario(
             @Header("Authorization") token: String?,
             @Path("id") id: String

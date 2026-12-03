@@ -162,8 +162,7 @@ class EditarVentaFragment : Fragment() {
         for (d in detalles) {
             total += d.cantidad * d.precioUnitario
         }
-        binding.txtTotal.text =
-            getString(R.string.total) + ": \$ " + String.format(Locale.US, "%.2f", total)
+        binding.txtTotal.text = String.format(Locale.US, "$%.2f", total)
     }
 
     private fun seleccionarMetodoPago(metodoPago: String) {

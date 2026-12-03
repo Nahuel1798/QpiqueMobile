@@ -69,6 +69,7 @@ class EditarUsuarioFragment : Fragment() {
         }
 
         vm.loading.observe(viewLifecycleOwner) { l ->
+            binding.progressBar.visibility = if (l == true) View.VISIBLE else View.GONE
             binding.btnGuardar.isEnabled = l != true
         }
 

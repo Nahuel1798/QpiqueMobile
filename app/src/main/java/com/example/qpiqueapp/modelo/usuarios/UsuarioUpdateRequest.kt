@@ -7,6 +7,5 @@ data class UsuarioUpdateRequest(
     var nombre: String? = null,
     var apellido: String? = null,
     var email: String? = null,
-    @field:SerializedName("Rol") var roles: String? = null,
-    var avatar: String? = null
+    @field:SerializedName("nuevoRol") var nuevoRol: String? = null
 )
